@@ -15,6 +15,24 @@ Format nach dem Muster von SolutionForge (`docs/entscheide.md`). Architekturents
 | A7 | Testdaten | Fiktive Personen auf `.example`; öffentliche Inhalte des Aarbergerhus nur für Migration/Staging | CLAUDE.md |
 | A8 | Inventar | Öffentlicher Crawl am 14.12.2026; Netzwerkfreigabe für `aarbergerhus.ch`/`asupta.ch` in der Cloud-Umgebung eingerichtet | – |
 
+
+### Phase 1 (Fundament, Content, Events, Medien, KI)
+
+| Nr. | Thema | Annahme | Quelle |
+|---|---|---|---|
+| A9 | Start ohne Angaben des Aarbergerhus | Der Auftraggeber hat am 14.12.2026 entschieden, mit der Umsetzung zu beginnen, bevor die Informationen des Aarbergerhus vorliegen. Alles, was davon abhängt (Hosting, Anmeldung, KI-Zugang, Kanäle), bleibt per Umgebungsvariable konfigurierbar. | Auftraggeber |
+| A10 | Anmeldung | Microsoft Entra ID, sobald `AUTH_MICROSOFT_ENTRA_ID_*` gesetzt sind; lokal die Entwicklungsanmeldung mit Seed-Personen (nie in Production). E-Mail-Link folgt nach Entscheid D3. | D3 offen |
+| A11 | KI-Anbieter | Umgesetzt: Anthropic API direkt (`SC_AI_PROVIDER=anthropic`, Modell `claude-opus-5-5`, Effort `low`, serverseitige Ausweichmodelle `fallbacks: "default"`) und ein Mock-Provider (Standard ausserhalb Production). Amazon Bedrock folgt, falls D5 so entschieden wird. | D5 offen |
+| A12 | Textformat | Phase 1 speichert einfachen Text mit Absätzen. Rich Text (Tiptap mit Positivliste) kommt mit dem Block-Editor des Website Studio. | Aufwand |
+| A13 | Autosave und Versionen | Autosave 2 s nach der letzten Eingabe in den Arbeitsstand (keine Version). Eine unveränderliche Version entsteht bei «Version speichern», beim Einreichen und beim Wiederherstellen. | Briefing §10.3 |
+| A14 | KI-Entwurf aus dem Dashboard | «Entwurf mit KI erstellen» legt einen **Entwurf** an (bewusste Aktion der Person), nie eine Freigabe. Platzhalter bleiben markiert und verhindern das Einreichen. | AI_GOVERNANCE |
+| A15 | Medien | Speicher Dateisystem (`SC_STORAGE_PATH`); S3 in CH/EU mit Entscheid D4. JPEG/PNG/WebP bis 25 MB, PDF bis 20 MB, Typ per Dateisignatur. SVG ist nicht erlaubt. Zuschnitte/Varianten folgen mit dem Worker. Auslieferung nur an Mitglieder, mit `nosniff` und Sandbox-CSP. | Briefing §16 |
+| A16 | KI-Kosten in CHF | Listenpreis USD × Kurs 0.90 (`SC_AI_USD_CHF`). Mock-Aufrufe kosten 0. | Annahme |
+| A17 | KI-Budget | Standard CHF 50 pro Monat und Organisation; bei 100 % gesperrt, manuelles Arbeiten bleibt möglich. | Briefing §37 |
+| A18 | Personen | Personen sind organisationsübergreifend. Ändern darf man nur den eigenen Datensatz; Deaktivieren und Rollen gelten pro Mitgliedschaft. Die letzte Administratorin bzw. der letzte Administrator kann nicht entfernt werden. | Muster SolutionForge A22 |
+| A19 | Worker | Noch nicht gestartet, weil Phase 1 nichts veröffentlicht. `completePastEvents()` ist vorbereitet und läuft ab Phase 2 täglich im Worker. | Phase 2 |
+| A20 | Vier-Augen-Prinzip | Pro Organisation einschaltbar (`require_four_eyes`), Standard aus. | Briefing §27 |
+
 ## 2. Offene Entscheidungen (für den Auftraggeber)
 
 | Nr. | Frage | Optionen | Empfehlung |

@@ -104,7 +104,7 @@ export async function createContent(db: Database, ctx: OrgContext, raw: unknown)
   return execute(db, ctx, { action: "content.create", objectType: "content_item" }, async (tx) => {
     const [row] = await tx
       .insert(contentItem)
-      .values({ organizationId: ctx.organizationId, type: input.type, title: input.title, workingBody: input.body, ownerId: ctx.userId, createdBy: ctx.userId })
+      .values({ organizationId: ctx.organizationId, type: input.type, title: input.title, workingBody: input.body, eventId: input.eventId ?? null, ownerId: ctx.userId, createdBy: ctx.userId })
       .returning({ id: contentItem.id });
     if (!row) throw new DomainError("Der Inhalt konnte nicht angelegt werden.");
     return { result: row.id, objectId: row.id, after: input };

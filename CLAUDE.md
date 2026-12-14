@@ -6,7 +6,7 @@ SolutionContent ist ein **eigenständiges Produkt** nach dem Muster von Solution
 
 ## Aktueller Stand
 
-**Phase 0 – Discovery & Architecture.** Es gibt noch keinen produktiven Code. Implementierung erst nach Freigabe von Architektur und MVP-Umfang durch den Auftraggeber (Briefing §39, §40). Bis dahin nur Dokumentation, ADRs und der klickbare Prototyp unter `prototype/`.
+**Phase 1 umgesetzt** (Fundament, Content Studio, Event Studio, Media Studio, KI, Einstellungen). Der Auftraggeber hat den Start ohne die Angaben des Aarbergerhus freigegeben (DECISIONS A9). Nächste Phase: Website Studio und Migration – erst mit WordPress-Zugang und Entscheiden D1–D8. Stand: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 ## Leitplanken
 
@@ -49,15 +49,16 @@ SolutionContent ist ein **eigenständiges Produkt** nach dem Muster von Solution
 
 ## Befehle
 
-Phase 0: keine Build-Befehle. Prototyp ansehen: `prototype/index.html` im Browser öffnen.
-
-Ab Phase 1 (geplant, analog SolutionForge):
-
 ```bash
 pnpm install
-pnpm db:up && pnpm db:migrate && pnpm db:seed
-pnpm dev:studio        # Redaktionsplattform
-pnpm dev:website       # öffentliche Website
-pnpm lint && pnpm typecheck && pnpm test
-pnpm test:e2e
+pnpm db:up                                   # PostgreSQL lokal (Docker)
+DATABASE_URL_ADMIN=postgres://solutioncontent:solutioncontent-lokal@localhost:5432/solutioncontent pnpm db:migrate
+DATABASE_URL_ADMIN=postgres://solutioncontent:solutioncontent-lokal@localhost:5432/solutioncontent pnpm db:seed
+cp .env.example apps/studio/.env.local       # Werte für lokal setzen (AUTH_SECRET, DATABASE_URL, AUTH_DEV_LOGIN=true)
+pnpm dev:studio                              # http://localhost:3000
+pnpm lint && pnpm typecheck && pnpm test     # Tests setzen die Datenbank solutioncontent_test zurück
+pnpm --filter @solutioncontent/studio build && pnpm test:e2e
+docker compose up --build                    # alles lokal
 ```
+
+Schemaänderungen: `packages/database/src/schema.ts` anpassen, dann `pnpm db:generate`. Policies und Funktionen in eigenen SQL-Migrationen (`drizzle-kit generate --custom`); jede neue Tabelle braucht RLS (Test `rls.test.ts` prüft das).

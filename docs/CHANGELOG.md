@@ -1,5 +1,13 @@
 # Changelog
 
+## [Phase 1] – 2026-12-14
+### Hinzugefügt
+- `packages/database`: Schema, Migrationen mit Row Level Security, Seeds (fiktive Personen, öffentliche Aarbergerhus-Fakten)
+- `packages/core`: Rechte, `execute()` mit Audit, Content- und Event-Workflow, Zeitzonen, Wissensbasis, Einstellungen, Benutzer, Medien, Dashboard, Export
+- `packages/ai`: Provider-Abstraktion, Claude (Anthropic SDK), Mock, Prompts, Platzhalter und Faktenwarnungen, Kosten
+- `apps/studio`: Anmeldung, Dashboard, Content Studio, Event Studio mit Kommunikationspaket, Media Studio, Wissensbasis, Einstellungen, Protokoll, Export
+- CI, Dockerfile, docker compose, Demo-Anleitung `docs/demo/phase-1.md`
+
 ## [Phase 0] – 2026-12-14
 ### Hinzugefügt
 - Projektdokumentation Phase 0 (Architektur, Datenmodell, UI/UX, Integrationen, KI-Governance, Security, Datenschutz, Migration, Backlog, Roadmap, Kosten, ADR 0001–0006)

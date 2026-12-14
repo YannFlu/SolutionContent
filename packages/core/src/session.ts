@@ -27,7 +27,7 @@ export async function checkLogin(db: Database, input: { email: string | null; en
   const first = memberships[0];
   if (!first) return { ok: false, reason: "no-membership" };
   await withOrganization(db, { userId: user.id, organizationId: first.organizationId }, async (tx) => {
-    await tx.insert(schema.auditLog).values({ organizationId: null, userId: user.id, action: "session.login", ip: input.ip ?? null });
+    await tx.insert(schema.auditLog).values({ organizationId: first.organizationId, userId: user.id, action: "session.login", ip: input.ip ?? null });
     await tx.update(schema.appUser).set({ lastLoginAt: new Date() }).where(eq(schema.appUser.id, user.id));
   });
   return { ok: true, userId: user.id, name: user.name };

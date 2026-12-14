@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, Typen, Tests, Build, E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: solutioncontent
+          POSTGRES_PASSWORD: solutioncontent-ci
+          POSTGRES_DB: solutioncontent
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U solutioncontent" --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL_ADMIN: postgres://solutioncontent:solutioncontent-ci@localhost:5432/solutioncontent_test
+      TEST_DATABASE_URL: postgres://solutioncontent_app:app-ci@localhost:5432/solutioncontent_test
+      # E2E läuft gegen die Testdatenbank, die die Integrationstests vorbereitet haben.
+      DATABASE_URL: postgres://solutioncontent_app:app-ci@localhost:5432/solutioncontent_test
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Zufälliges AUTH_SECRET für diesen Lauf
+        run: echo "AUTH_SECRET=$(openssl rand -base64 33)" >> "$GITHUB_ENV"
+      - name: Datenbankrollen anlegen (wie docker/postgres-init.sh)
+        env:
+          PGPASSWORD: solutioncontent-ci
+        run: |
+          psql -h localhost -U solutioncontent -d solutioncontent -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE solutioncontent_app LOGIN NOBYPASSRLS PASSWORD 'app-ci';
+          CREATE DATABASE solutioncontent_test;
+          SQL
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @solutioncontent/studio build
+      - name: Beispieldaten für E2E neu laden
+        run: pnpm db:seed
+        env:
+          DATABASE_URL_ADMIN: ${{ env.TEST_DATABASE_URL_ADMIN }}
+      - run: pnpm --filter @solutioncontent/studio exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+        env:
+          CI: "true"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/studio/playwright-report
+          retention-days: 7
+
+  security:
+    name: Sicherheitsscan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Abhängigkeiten ohne kritische Schwachstellen
+        run: pnpm audit --prod --audit-level critical
+      - name: Keine Geheimnisse im Repo (gitleaks)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git --redact --no-banner .
+
+  docker:
+    name: Docker-Image baut
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target studio -t solutioncontent-studio:ci .
+      - run: docker build --target migration -t solutioncontent-migration:ci .

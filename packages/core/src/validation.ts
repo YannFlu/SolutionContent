@@ -13,6 +13,7 @@ export const contentCreateInput = z.object({
   type: z.enum(schema.contentType.enumValues),
   title: text(200, "Titel").min(1, "Bitte einen Titel angeben."),
   body: text(50_000, "Text").default(""),
+  eventId: z.string().uuid().optional(),
 });
 
 export const contentSaveInput = z.object({

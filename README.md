@@ -8,12 +8,22 @@ KI-gestützte Content- und Kommunikationsplattform: **Create once – publish ev
 
 | Phase | Inhalt | Stand |
 |---|---|---|
-| 0 | Discovery & Architecture | **abgeschlossen – wartet auf Review** |
-| 1 | Foundation & MVP (Content Studio, KI, Media) | offen |
+| 0 | Discovery & Architecture | abgeschlossen |
+| 1 | Foundation & MVP (Content-, Event-, Media Studio, KI, Einstellungen) | **umgesetzt – wartet auf Review** |
 | 2 | Website Studio, Event Studio, Migration | offen |
 | 3 | Social Media | offen |
 | 4 | Newsletter, Kampagnen, Redaktionskalender | offen |
 | 5 | Erweiterungen | offen |
+
+## Schnellstart
+
+```bash
+docker compose up --build
+```
+
+Studio: <http://localhost:3000>, Anmeldung mit einer Beispielperson (siehe [Demo Phase 1](docs/demo/phase-1.md)). Ohne KI-Schlüssel antwortet eine Test-KI (Mock); mit `SC_AI_PROVIDER=anthropic` und `ANTHROPIC_API_KEY` arbeitet Claude.
+
+Entwicklung ohne Docker: siehe [CLAUDE.md](CLAUDE.md) → Befehle.
 
 ## Einstieg
 

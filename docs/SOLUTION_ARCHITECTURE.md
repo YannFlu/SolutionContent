@@ -1,6 +1,6 @@
 # Lösungsarchitektur
 
-Stand: Phase 0 (Vorschlag, zur Freigabe). Grundlage: [Briefing](briefing.md) §5–§8, §18, §23, §30, §32. Entscheide: [ADR](architecture/adr/).
+Stand: Phase 1 umgesetzt für `apps/studio`, `packages/{database,core,ai}`; `apps/website` und `apps/worker` folgen in Phase 2. Grundlage: [Briefing](briefing.md) §5–§8, §18, §23, §30, §32. Entscheide: [ADR](architecture/adr/).
 
 Legende: **[V]** verifiziert · **[A]** Annahme · **[P]** Architekturvorschlag · **[O]** offen.
 
