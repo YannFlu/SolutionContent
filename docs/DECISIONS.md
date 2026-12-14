@@ -1,0 +1,66 @@
+# Entscheide, offene Entscheidungen und Risiken
+
+Format nach dem Muster von SolutionForge (`docs/entscheide.md`). Architekturentscheide mit Alternativen stehen als ADR unter [`architecture/adr/`](architecture/adr/).
+
+## 1. Getroffene Standardannahmen (Phase 0)
+
+| Nr. | Thema | Annahme | Quelle |
+|---|---|---|---|
+| A1 | Projektform | Eigenständiges Repo `YannFlu/SolutionContent`; SolutionForge und ASUPTA werden nur gelesen, Muster kopiert | Briefing §3.1, §8 |
+| A2 | Arbeitssprache | Doku und UI Schweizer Hochdeutsch; Code-Bezeichner englisch (Entitäten wie Briefing §24) | Briefing §10.3; abweichend von SolutionForge (deutsche Fachbezeichner), weil SolutionContent international wiederverwendbar sein soll |
+| A3 | Zeitzone | Speicherung UTC, Anzeige/Planung `Europe/Zurich` | Briefing §21 |
+| A4 | Website einsprachig | Deutsch, Datenmodell mehrsprachfähig | Inventar [V] |
+| A5 | Splash bleibt | `/` bleibt Splash, `/start/` bleibt Startseite (kein Redesign) | Briefing §2 |
+| A6 | Kein Tracking | Neue Website ohne Tracking-Cookies; Analytics cookiefrei oder serverseitig | Privacy by Design |
+| A7 | Testdaten | Fiktive Personen auf `.example`; öffentliche Inhalte des Aarbergerhus nur für Migration/Staging | CLAUDE.md |
+| A8 | Inventar | Öffentlicher Crawl am 14.12.2026; Netzwerkfreigabe für `aarbergerhus.ch`/`asupta.ch` in der Cloud-Umgebung eingerichtet | – |
+
+## 2. Offene Entscheidungen (für den Auftraggeber)
+
+| Nr. | Frage | Optionen | Empfehlung |
+|---|---|---|---|
+| D1 | Vertrags- und Kostenrahmen, Tagessatz | – | festlegen vor Phase 1 |
+| D2 | MVP-Umfang | (a) Phase 1+2 wie vorgeschlagen · (b) schlanker (siehe Hebel in COST_ESTIMATE) · (c) nur Phase 1 | **(a)**, Hebel bei Budgetdruck |
+| D3 | Anmeldung | (a) Microsoft Entra ID (falls Aarbergerhus M365 nutzt) · (b) E-Mail-Link · (c) beides | **(c)**: Entra für Organisationen mit M365, E-Mail-Link als Standard – Aarbergerhus-Umfeld klären |
+| D4 | Hosting | siehe [ADR-0005](architecture/adr/0005-hosting.md) | Studio/DB/Worker auf CH-PaaS, Website statisch über CDN |
+| D5 | KI-Anbieter/Datenstandort | (a) Claude über Amazon Bedrock EU/CH (wie SolutionForge) · (b) Anthropic API direkt | siehe [ADR-0004](architecture/adr/0004-ki-anbieter.md) – **(a)** aus Datenschutzsicht, **(b)** einfacher/aktueller |
+| D6 | KI-Modell | Claude Opus 5.5 (Qualität) oder günstigeres Modell | Opus 5.5 als Standard; Kosten ≤ CHF 60/Monat erwartet |
+| D7 | Rollenmodell Aarbergerhus | wer ist Editor/Publisher/Admin, Vier-Augen-Prinzip ja/nein | Workshop |
+| D8 | Zugänge für Phase B | WordPress-Admin, Hosting, DNS, Mailchimp, Facebook-Seite | befristete Zugänge erteilen |
+| D9 | Archiv-URLs `/tag/*`, `/author/*` | (a) 301 auf Listen · (b) nachbauen | **(a)** (kein Inhalt, SEO-neutral) |
+| D10 | Kontakt | (a) `mailto:` wie heute · (b) zusätzlich Kontaktformular | **(a)**, (b) optional |
+| D11 | Cookie-Banner | entfällt ohne Tracking/Cookies vs. beibehalten | entfällt – rechtlich durch Auftraggeber bestätigen |
+| D12 | Kleine sichtbare Korrekturen bei der Migration (Tippfehler «Anmledung», doppelte Beitragstitel, fehlende Alt-Texte) | korrigieren vs. 1:1 | korrigieren nach Freigabe-Liste |
+| D13 | Navigation Studio | 12 Bereiche flach (Briefing) vs. gruppiert (Vorschlag); englische Modulnamen vs. deutsche («Inhalte», «Veranstaltungen», «Medien») | gruppiert, deutsche Namen für Mitarbeitende |
+| D14 | Gemeinsame Basis mit SolutionForge | (a) kopieren (unabhängig) · (b) gemeinsames Paket extrahieren | **(a)** jetzt, (b) prüfen nach MVP |
+| D15 | Social-Konten | Existieren Instagram- und LinkedIn-Konten des Aarbergerhus? | Klärung vor Phase 3 |
+| D16 | Mailchimp | Wird Mailchimp heute genutzt? Tarif, Audience, Kontaktzahl | Klärung vor Phase 4 |
+| D17 | Staging-Domain | `neu.aarbergerhus.ch` (DNS-Eintrag nötig) vs. Plattform-URL | Plattform-URL, keine DNS-Änderung |
+
+## 3. Technische Risiken
+
+| Nr. | Risiko | Wahrscheinlichkeit | Wirkung | Massnahme |
+|---|---|---|---|---|
+| R1 | Pixelgenaue Nachbildung des Divi-Layouts aufwendiger als geschätzt (Divi erzeugt viele Sonderfälle) | mittel | Termin/Kosten | Theme-Export in Phase B, Screenshot-Diff früh, Abweichungsliste mit Auftraggeber abstimmen |
+| R2 | Kein oder später WordPress-Zugang | mittel | Migration unvollständig (Originale, Formular-Empfänger) | Fallback HTML-Crawl (bereits vorhanden), Zugänge früh anfordern |
+| R3 | Veranstaltungsdaten unstrukturiert im Text | hoch | manuelle Nacharbeit | Parser + Prüfliste, ca. 49 Einträge – überschaubar |
+| R4 | Mitarbeitende nutzen das System nicht (zu komplex) | mittel | Projektnutzen | aufgabenorientierte UI, frühe Tests mit 2–3 Personen am Prototyp, Zielwerte §35 messen |
+| R5 | Meta App Review / LinkedIn Community Management API Freigabe verzögert oder abgelehnt | mittel | Phase 3 | früh beantragen, manueller Ersatz (Kopieren) bleibt nutzbar |
+| R6 | API-Änderungen der Plattformen | hoch (laufend) | Wartung | Adapter isoliert, Versionen gepinnt, Monitoring, Wartungsbudget |
+| R7 | KI erfindet Fakten | mittel | Reputation | Platzhalterpflicht, Wissensbasis mit Gültigkeit, Evals, menschliche Freigabe |
+| R8 | DNS-Umstellung stört E-Mail | gering | hoch | nur `@`/`www`-Einträge ändern, Ist-Zustand sichern, Mail-Test im Cutover |
+| R9 | Single Point of Knowledge (eine Person + Claude Code) | mittel | Betrieb | Doku, ADRs, CLAUDE.md, Tests; Betriebshandbuch |
+| R10 | Auth.js 5 noch Beta (wie in SolutionForge) | gering | Sicherheit/Wartung | Version pinnen, Updates beobachten; Alternative Better Auth prüfen |
+| R11 | Bildrechte unklar (migrierte Fotos) | mittel | rechtlich | Rechtefelder, Liste «Rechte unbekannt» an Aarbergerhus |
+| R12 | Kosten Drittanbieter steigen (Mailchimp, WhatsApp) | mittel | Betrieb | Adapter austauschbar, Kosten im Dashboard |
+
+## 4. Technische Entscheide (vorgeschlagen, siehe ADR)
+
+| Nr. | Entscheid | ADR |
+|---|---|---|
+| T1 | Monorepo (pnpm), Next.js 16 für Studio und Website, separater Worker | [0001](architecture/adr/0001-stack-und-monorepo.md) |
+| T2 | PostgreSQL + Drizzle + RLS auf `organization_id` | [0002](architecture/adr/0002-datenbank-und-organisationstrennung.md) |
+| T3 | Website aus publizierten Snapshots (entkoppelt vom Studio) | [0003](architecture/adr/0003-website-entkopplung-snapshots.md) |
+| T4 | KI-Anbieter Claude hinter Provider-Abstraktion | [0004](architecture/adr/0004-ki-anbieter.md) |
+| T5 | Hosting plattformneutral (Docker), Website statisch/CDN | [0005](architecture/adr/0005-hosting.md) |
+| T6 | Eigener Block-Editor auf Basis Formular + Vorschau statt Headless-CMS-Produkt | [0006](architecture/adr/0006-eigenes-cms-statt-headless-produkt.md) |
