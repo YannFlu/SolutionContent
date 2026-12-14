@@ -5,7 +5,7 @@ const config: NextConfig = {
   output: process.env.SC_STANDALONE === "1" ? "standalone" : undefined,
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   // Workspace-Pakete werden als TypeScript-Quellen eingebunden.
-  transpilePackages: ["@solutioncontent/ai", "@solutioncontent/core", "@solutioncontent/database"],
+  transpilePackages: ["@solutioncontent/ai", "@solutioncontent/core", "@solutioncontent/database", "@solutioncontent/design"],
   poweredByHeader: false,
   async headers() {
     return [

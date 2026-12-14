@@ -41,12 +41,35 @@ services:
       SC_AI_PROVIDER: ${SC_AI_PROVIDER:-mock}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       SC_STORAGE_PATH: /app/ablage
+      SC_WEBSITE_PREVIEW_URL: ${SC_WEBSITE_PREVIEW_URL:-http://localhost:3001}
     ports:
       - "${SC_STUDIO_PORT:-3000}:3000"
     volumes:
       - media-data:/app/ablage
     depends_on:
       migration: { condition: service_completed_successfully }
+
+  worker:
+    build: { context: ., target: worker }
+    environment:
+      DATABASE_URL: postgres://solutioncontent_app:${SC_APP_DB_PASSWORD:-app-lokal}@db:5432/solutioncontent
+      SC_STORAGE_PATH: /app/ablage
+    volumes:
+      - media-data:/app/ablage
+    depends_on:
+      migration: { condition: service_completed_successfully }
+
+  website:
+    build: { context: ., target: website }
+    environment:
+      # Seed-Organisation Aarbergerhus (packages/database/src/seed-ids.ts)
+      SC_ORGANIZATION_ID: ${SC_ORGANIZATION_ID:-0b7e0a1c-0000-4000-8000-000000000001}
+      SC_STORAGE_PATH: /app/ablage
+      SC_ENVIRONMENT: local
+    ports:
+      - "${SC_WEBSITE_PORT:-3001}:3001"
+    volumes:
+      - media-data:/app/ablage:ro
 
 volumes:
   db-data:

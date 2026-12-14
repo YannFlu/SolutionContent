@@ -1,6 +1,6 @@
 /** Texte der Oberfläche (Schweizer Hochdeutsch). */
 export const T = {
-  app: { name: "SolutionContent", footer: "SolutionContent · Phase 1 · Veröffentlichungen auf Kanälen folgen in Phase 2–4" },
+  app: { name: "SolutionContent", footer: "SolutionContent · Phase 2 · Social Media und Newsletter folgen in Phase 3–4" },
   nav: { main: "Hauptnavigation", skip: "Zum Inhalt", logout: "Abmelden", soon: "in Vorbereitung" },
 } as const;
 
@@ -20,7 +20,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/inhalte", label: "Content Studio" },
       { href: "/veranstaltungen", label: "Event Studio" },
       { href: "/medien", label: "Media Studio" },
-      { href: "#", label: "Website Studio", phase: "Phase 2" },
+      { href: "/website", label: "Website Studio" },
     ],
   },
   {

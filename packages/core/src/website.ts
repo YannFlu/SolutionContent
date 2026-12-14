@@ -441,8 +441,9 @@ export async function previewSnapshot(db: Database, ctx: OrgContext, pageId: str
     const ids = new Set<string>();
     JSON.stringify(blocks).replace(/"mediaId":"([0-9a-f-]{36})"/g, (_m, id: string) => (ids.add(id), ""));
     const extra = ids.size ? await tx.select().from(mediaAsset).where(inArray(mediaAsset.id, [...ids])) : [];
-    const media = [...snap.media.filter((m) => !ids.has(m.id)), ...extra.map((m) => ({ id: m.id, src: `/medien/datei/${m.id}`, alt: m.altText, width: m.width, height: m.height, mime: m.mime, filename: m.filename }))];
-    return { snapshot: { ...snap, media }, page: { path: page.path, title: v.title, template: page.template, seo: {}, blocks, updatedAt: v.updatedAt.toISOString() } };
+    const media = [...snap.media.filter((m) => !ids.has(m.id)).map((m) => ({ ...m, src: `${deps.mediaBase ?? "/medien/datei"}/${m.id}` })), ...extra.map((m) => ({ id: m.id, src: `${deps.mediaBase ?? "/medien/datei"}/${m.id}`, alt: m.altText, width: m.width, height: m.height, mime: m.mime, filename: m.filename }))];
+    const events = snap.events.map((e) => ({ ...e, image: e.image ? { ...e.image, src: e.image.src.replace(/^\/medien\/([0-9a-f-]{36})\/.*$/, `${deps.mediaBase ?? "/medien/datei"}/$1`) } : null }));
+    return { snapshot: { ...snap, media, events }, page: { path: page.path, title: v.title, template: page.template, seo: {}, blocks, updatedAt: v.updatedAt.toISOString() } };
   });
 }
 

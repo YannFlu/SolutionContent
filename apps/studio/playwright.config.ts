@@ -24,6 +24,8 @@ export default defineConfig({
       AUTH_URL: `http://localhost:${PORT}`,
       SC_AI_PROVIDER: "mock",
       SC_STORAGE_PATH: "test-results/ablage",
+      SC_WORKER_IN_STUDIO: "true",
+      SC_WORKER_INTERVAL_MS: "1000",
     },
   },
 });

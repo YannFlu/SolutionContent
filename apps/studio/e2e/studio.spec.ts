@@ -6,7 +6,7 @@ test("Anmeldung zeigt Dashboard mit Rollen", async ({ page }) => {
   await expect(page.getByTestId("signed-in-as")).toContainText("Beat Beispiel");
   await expect(page.getByTestId("signed-in-as")).toContainText("Freigabe");
   // Nicht verfügbare Module sind sichtbar, aber nicht als nutzbar dargestellt.
-  await expect(page.getByText("Website Studio")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByText("Social Media Studio")).toHaveAttribute("aria-disabled", "true");
 });
 
 test("Unbekannte Personen kommen nicht hinein", async ({ page }) => {
