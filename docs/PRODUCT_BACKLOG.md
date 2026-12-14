@@ -1,6 +1,6 @@
 # Product Backlog und MVP-Abgrenzung
 
-Stand: Phase 0 (Vorschlag zur Freigabe). Priorität: **M** Must (MVP) · **S** Should · **C** Could · **W** Won't (jetzt nicht). Aufwand in Personentagen (PT), Schätzung siehe [COST_ESTIMATE.md](COST_ESTIMATE.md).
+Stand: Phase 0 (Vorschlag zur Freigabe). Priorität: **M** Must (MVP) · **S** Should · **C** Could · **W** Won't (jetzt nicht). Die Spalte PT zeigt die **relative Grösse** einer Story in klassischen Personentagen (für Priorisierung und Reihenfolge). Mit Claude Code ist der tatsächliche Aufwand deutlich kleiner, siehe [COST_ESTIMATE.md](COST_ESTIMATE.md) §1.1.
 
 ## 1. MVP-Definition [Vorschlag]
 

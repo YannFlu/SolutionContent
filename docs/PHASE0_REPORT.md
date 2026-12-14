@@ -10,9 +10,9 @@ Legende: **[V]** verifiziert · **[A]** Annahme · **[P]** Architekturvorschlag 
 
 - **Ausgangslage [V]:** aarbergerhus.ch läuft auf WordPress 7.2 mit dem Page Builder **Divi**. 11 Inhaltsseiten, 49 Beiträge (48 davon Veranstaltungs-Rückblicke), 30 automatisch erzeugte Archivseiten, ca. 150 Medien. Veranstaltungen sind nicht strukturiert erfasst – die Agenda auf der Website ist derzeit leer. Keine Meta Descriptions, keine Open-Graph-Daten, rund 60 % der Bilder ohne Alt-Text.
 - **Vorschlag [P]:** Eine eigenständige, organisationsunabhängige Plattform nach dem Muster von **SolutionForge** (gleicher Stack: Next.js, PostgreSQL mit Row Level Security, Drizzle, Auth.js, Outbox-Queue, Docker). Die öffentliche Website wird als **eigene App** aus **publizierten Snapshots** ausgeliefert und bleibt online, auch wenn die Redaktionsplattform ausfällt. Das Design der heutigen Website wird in einer **Design Registry** nachgebaut (kein Redesign) und für die Redaktion gesperrt (Design Lock).
-- **Wiederverwendung [V/P]:** Aus SolutionForge werden Gerüst, CI, Sicherheitsmodell (RLS, `ausfuehren()`, Protokoll), Anmeldung, Dateiablage, Queue und Designsystem übernommen (ca. 15–20 PT gespart). Aus ASUPTA werden der produktive **LinkedIn-Adapter**, SEO-/Prerender-Muster und das KI-Kostenledger übernommen (ca. 3–4 PT).
+- **Wiederverwendung [V/P]:** Aus SolutionForge werden Gerüst, CI, Sicherheitsmodell (RLS, `ausfuehren()`, Protokoll), Anmeldung, Dateiablage, Queue und Designsystem übernommen. Aus ASUPTA werden der produktive **LinkedIn-Adapter**, SEO-/Prerender-Muster und das KI-Kostenledger übernommen.
 - **MVP [P]:** Phase 1 + 2 – Content Studio mit KI, Media Studio, Event Studio, **Website Studio mit Migration der bestehenden Website**. Social-Media-Publikation, Mailchimp, Kampagnen folgen in Phase 3/4; bis dahin erzeugt das MVP alle Kanaltexte zum Kopieren.
-- **Aufwand [A]:** MVP 100–132 PT; Phasen 1–4 total 155–203 PT inkl. Projektleitung. **Betrieb:** ca. CHF 45–260 pro Monat für Infrastruktur und KI (ohne Mailchimp und Wartung).
+- **Aufwand [A]:** Mit Claude Code nach dem Referenzwert von SolutionForge (Etappen 0–4 an einem Tag) braucht das MVP **9–15 Personentage** für Steuerung, Review, Tests und Abnahme, Phasen 1–4 insgesamt **16–28 PT**. Die Dauer bestimmen vor allem Zugänge und Freigaben Dritter. Klassisch gerechnet wären es ca. 132 bzw. 200 PT. **Betrieb:** ca. CHF 45–260 pro Monat für Infrastruktur und KI (ohne Mailchimp und Wartung).
 - **KI-Governance [P]:** KI schlägt nur vor, erfindet keine Fakten (Platzhalterpflicht), hat keine Schreibwerkzeuge, publiziert nie selbst. Jeder Aufruf mit Kosten protokolliert, Budget pro Organisation.
 - **Empfehlung:** Architektur und MVP-Umfang freigeben, Entscheide D1–D8 treffen, Zugänge für die technische Analyse (WordPress, Hosting, DNS, Mailchimp, Facebook) erteilen und Phase 1 starten.
 
@@ -77,13 +77,13 @@ Siehe [SECURITY_CONCEPT.md](SECURITY_CONCEPT.md) und [PRIVACY_CONCEPT.md](PRIVAC
 - Roadmap: [ROADMAP.md](ROADMAP.md)
 - Aufwand und Betriebskosten: [COST_ESTIMATE.md](COST_ESTIMATE.md)
 
-| | optimistisch | realistisch |
+| Personentage (mit Claude Code) [A] | von | bis |
 |---|---|---|
-| MVP (Phase 1+2) | 100 PT | 132 PT |
-| Phase 3 Social | 19 PT | 25 PT |
-| Phase 4 Newsletter/Kampagnen | 19 PT | 25 PT |
-| Projektleitung, Schulung, Hypercare | 17 PT | 21 PT |
-| **Total Phase 1–4** | **155 PT** | **203 PT** |
+| MVP (Phase 1+2) | 9 PT | 15 PT |
+| Phase 3 Social | 2 PT | 4 PT |
+| Phase 4 Newsletter/Kampagnen | 2 PT | 4 PT |
+| Workshops, Schulung, Hypercare | 3 PT | 5 PT |
+| **Total Phase 1–4** | **16 PT** | **28 PT** |
 | Betrieb pro Monat (Infrastruktur + KI) | CHF 45 | CHF 260 |
 
 ## 11. Technische Risiken und offene Entscheidungen
@@ -95,7 +95,7 @@ Siehe [DECISIONS.md](DECISIONS.md) §2 (17 offene Entscheide) und §3 (12 Risike
 | Kategorie | Beispiele |
 |---|---|
 | **Verifiziert** | Website-Technik, Seiten, Beiträge, Medien, Formulare, SEO-Zustand, Farben/Schriften; Code und Stack von SolutionForge und ASUPTA |
-| **Annahmen** | Aufwände, Betriebskosten, Tagessatz, Divi-Breakpoints, Löschfristen, Kapazität 3 PT/Woche |
+| **Annahmen** | Aufwände, Betriebskosten, Tagessatz, Divi-Breakpoints, Löschfristen, Tempo wie SolutionForge |
 | **Architekturvorschläge** | Monorepo, Snapshot-Website, RLS, eigenes Content-Modell, gruppierte Navigation, MVP-Schnitt |
 | **Offen** | Hosting, KI-Zugang, Anmeldung, Rollen, Social-Konten, Mailchimp-Nutzung, alle Punkte mit WordPress-Zugang |
 

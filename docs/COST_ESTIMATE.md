@@ -4,29 +4,32 @@ Stand: 14.12.2026 · Phase 0. Alle Werte sind **Schätzungen [A]** und vor Proje
 
 ## 1. Initialer Entwicklungsaufwand
 
-Grundlage: Backlog ([PRODUCT_BACKLOG.md](PRODUCT_BACKLOG.md)), Entwicklung mit Claude Code durch eine erfahrene Person (Architektur, Review, Tests, Abnahme), Wiederverwendung aus SolutionForge und ASUPTA. Spannweite: optimistisch – realistisch. Enthalten: Tests, Dokumentation, Reviews. Projektleitung und Abstimmung separat.
+### 1.1 Mit Claude Code (Referenzwert SolutionForge) – massgebliche Schätzung
 
-| Phase | Inhalt | PT optimistisch | PT realistisch |
+**Beleg [V]:** SolutionForge wurde mit Claude Code in Etappen umgesetzt. Die Etappen 0–4 (Monorepo, RLS, Administration, Freigabe-Workflow, GitHub-Anbindung, App-API; rund 10 000 Zeilen TypeScript/SQL inklusive Tests) entstanden laut Git-Historie an **einem Tag** (10.12.2026). Codeerstellung ist damit nicht mehr der Engpass. Der Aufwand liegt bei Steuerung und Review, bei Tests mit Menschen, beim Design-Feinschliff und bei externen Abhängigkeiten.
+
+| Phase | Inhalt | Personentage Mensch [A] | Treiber des Aufwands |
 |---|---|---|---|
-| 0 | Discovery & Architecture | 3 | 3 (erledigt) |
-| 1 | Foundation & MVP-Teil 1 (Fundament, Content Studio, KI, Media) – nur «Must» | 42 | 55 |
-| 2 | Website Studio, Event Studio, Migration, Go-live – nur «Must» | 58 | 77 |
-| **MVP (1+2)** | | **100** | **132** |
-| 3 | Social Media (Framework, Studio, Facebook, Instagram, LinkedIn, Kalender-Basis) | 19 | 25 |
-| 4 | Newsletter, Kampagnen, Redaktionskalender | 19 | 25 |
-| **Gesamt Phasen 1–4** | | **138** | **182** |
-| Querschnitt | Projektleitung/Abstimmung (~10 %), Schulung (1 PT), Hypercare (2 PT) | 17 | 21 |
-| 5 | Erweiterungen | nach Bedarf | |
+| 0 | Discovery & Architecture | 1 (erledigt) | – |
+| 1 | Fundament, Content Studio, KI, Media | 3–5 | Reviews, Prompt-Evals, Test mit Mitarbeitenden |
+| 2 | Website Studio, Event Studio, Migration, Go-live | 6–10 | pixelgenauer Divi-Abgleich, Prüfung migrierter Inhalte, Abnahme, Go-live |
+| **MVP (1+2)** | | **9–15** | |
+| 3 | Social Media | 2–4 | Meta App Review und LinkedIn-Freigabe (Wartezeit, nicht Arbeit) |
+| 4 | Newsletter, Kampagnen, Kalender | 2–4 | Template-Tests in E-Mail-Clients |
+| Querschnitt | Workshops, Schulung, Hypercare | 3–5 | Termine mit dem Aarbergerhus |
+| **Total Phasen 1–4** | | **16–28** | |
 
-«Realistisch» entspricht der Summe der Must-Stories im [Backlog](PRODUCT_BACKLOG.md); «optimistisch» setzt rund 25 % Beschleunigung durch Claude Code und reibungslose Zugänge (WordPress, Meta App Review) voraus. Should/Could-Stories sind nicht enthalten (ca. +10 PT).
+Die **Kalenderdauer** hängt vor allem von Zugängen (WordPress, Hosting, DNS), Entscheiden und Freigaben Dritter (Meta, LinkedIn) ab, nicht von der Programmierung. Bei schneller Zulieferung ist das MVP in **3–5 Wochen** realistisch.
 
-**Hebel zur Reduktion (Entscheid D2):** MVP schlanker schneiden, z. B. Blockbibliothek zuerst nur für die 11 bestehenden Seiten (–5 PT), KI-Änderungsaufträge W-9 in Phase 3 verschieben (–5 PT), Wissensbasis nur manuell ohne Dokumentimport (–2 PT), Formulare vorerst über einen Formulardienst (–2 PT).
+**Kosten:** Personentage × vereinbarter Tagessatz, zuzüglich KI-Entwicklungskosten (Claude-Code-Abonnement bzw. API-Nutzung). Der Satz ist offen (Entscheid D1).
 
-**Einsparung durch Wiederverwendung** (in den Werten bereits abgezogen): SolutionForge ca. 15–20 PT (Gerüst, Sicherheitsmodell, CI, Auth, Ablage, Queue), ASUPTA ca. 3–4 PT (LinkedIn, SEO-/Prerender-Muster, KI-Kostenledger).
+### 1.2 Klassische Schätzung (nur als Vergleich)
 
-**Hinweis Wiederverwendbarkeit:** Etwa 75 % des Aufwands (Plattform, Studios, Adapter) sind organisationsunabhängig. Organisationsspezifisch sind Design Registry und Migration des Aarbergerhus (ca. 35–40 PT). Eine weitere Organisation mit bestehender Blockbibliothek: ca. 5–15 PT (Design, Inhalte, Einrichtung).
+Ohne KI-gestützte Entwicklung würde das Backlog ([PRODUCT_BACKLOG.md](PRODUCT_BACKLOG.md), Must-Stories) rund **132 PT für das MVP** und **ca. 200 PT für Phase 1–4** inklusive Projektleitung erfordern. Die Personentage im Backlog bleiben als **relative Grösse** der Stories (Priorisierung, Reihenfolge) stehen, nicht als Zeitbudget.
 
-**Kosten:** PT × vereinbarter Tagessatz. Beispielrechnung mit **angenommenem** Tagessatz CHF 1 200: MVP (inkl. anteiligem Querschnitt) ca. CHF 135 000–175 000; Phasen 1–4 inkl. Querschnitt ca. CHF 185 000–245 000. Der tatsächliche Satz ist offen (Entscheid D1).
+**Einsparung durch Wiederverwendung:** SolutionForge (Gerüst, Sicherheitsmodell, CI, Auth, Ablage, Queue) und ASUPTA (LinkedIn, SEO-Muster, KI-Kostenledger) senken vor allem das Risiko, weil sie erprobte Muster liefern.
+
+**Wiederverwendbarkeit:** Etwa 75 % der Plattform (Studios, Adapter, KI, Sicherheit) sind organisationsunabhängig. Für eine weitere Organisation mit bestehender Blockbibliothek fallen geschätzt 1–3 PT an (Design Registry, Inhaltsübernahme, Einrichtung).
 
 ## 2. Betriebskosten (monatlich, Aarbergerhus allein)
 

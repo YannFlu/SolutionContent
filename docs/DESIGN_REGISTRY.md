@@ -143,4 +143,4 @@ Das Studio übernimmt das **SolutionForge/ASUPTA-Designsystem** (Navy `#002B53`,
 
 ## 4. Neue Organisationen
 
-Für eine neue Organisation wird `packages/design/<org>` aus `packages/design/starter` kopiert (generische Blöcke, neutrale Tokens) und angepasst. Ziel: eine neue einfache Website in 3–5 PT, wenn die Blockbibliothek reicht. Die Blockverträge (`core`) sind für alle Organisationen gleich, damit Content Studio, KI und Migration organisationsübergreifend funktionieren.
+Für eine neue Organisation wird `packages/design/<org>` aus `packages/design/starter` kopiert (generische Blöcke, neutrale Tokens) und angepasst. Ziel: eine neue einfache Website in 1–3 PT, wenn die Blockbibliothek reicht. Die Blockverträge (`core`) sind für alle Organisationen gleich, damit Content Studio, KI und Migration organisationsübergreifend funktionieren.

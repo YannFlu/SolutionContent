@@ -62,7 +62,7 @@ Da SolutionForge nicht verändert werden darf und SolutionContent eigenständig 
 | API-Schlüssel, App-API, GitHub-Anbindung | **nicht übernehmen** | nicht Teil von SolutionContent |
 | `docs/entscheide.md`-Format, Etappen-PRs, Demo-Anleitungen | **übernehmen** | als `docs/DECISIONS.md` und ADRs |
 
-Geschätzte Einsparung durch Wiederverwendung: rund **15–20 Personentage** in Phase 1 (Gerüst, Sicherheitsmodell, CI, Auth, Ablage, Queue), siehe [COST_ESTIMATE.md](COST_ESTIMATE.md).
+Geschätzte Einsparung durch Wiederverwendung: erprobte Muster für Gerüst, Sicherheitsmodell, CI, Auth, Ablage und Queue – weniger Risiko und weniger Review-Aufwand, siehe [COST_ESTIMATE.md](COST_ESTIMATE.md).
 
 ### 1.3 Lücken gegenüber dem Bedarf von SolutionContent
 
@@ -97,7 +97,7 @@ Geschätzte Einsparung durch Wiederverwendung: rund **15–20 Personentage** in 
 
 **Übernehmen (als Muster bzw. Code mit Anpassung):**
 
-1. **LinkedIn-Adapter:** OAuth-Ablauf, Scopes, Organisations-URN-Ermittlung, Bild-Upload und Post-Erstellung sind bereits gegen die aktuelle LinkedIn-REST-API umgesetzt → Grundlage für `packages/integrations/linkedin` (spart ca. 3–4 PT). Anpassen: Tokens **verschlüsselt** speichern (bei ASUPTA im Klartext in D1 [V]), Token-Refresh, Statusabfrage, Idempotenz.
+1. **LinkedIn-Adapter:** OAuth-Ablauf, Scopes, Organisations-URN-Ermittlung, Bild-Upload und Post-Erstellung sind bereits gegen die aktuelle LinkedIn-REST-API umgesetzt → Grundlage für `packages/integrations/linkedin` (erprobt gegen die aktuelle API). Anpassen: Tokens **verschlüsselt** speichern (bei ASUPTA im Klartext in D1 [V]), Token-Refresh, Statusabfrage, Idempotenz.
 2. **HTML → Social-Text-Formatierung** (`linkedin-format.ts`) als Basis für kanalspezifische Textaufbereitung.
 3. **Token-/Kostenledger** und Antwort-Cache als Vorlage für `AIExecution` und Nutzungslimiten.
 4. **Prompt-Injection-Vorfilter** (`input-safety.ts`) als zusätzliche Schicht – die Hauptmassnahme bleibt die strikte Trennung von Daten und Anweisungen.
