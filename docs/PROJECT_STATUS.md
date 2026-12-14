@@ -2,31 +2,30 @@
 
 | | |
 |---|---|
-| Phase | **1 – Foundation & MVP-Teil 1: umgesetzt, wartet auf Review** |
+| Phase | **2 – Website Studio & Migration: umgesetzt (ohne WordPress-Zugang), wartet auf Review** |
 | Stand | 14.12.2026 |
-| Nächster Schritt | Review; Angaben des Aarbergerhus (Zugänge, Entscheide D1–D8); danach Phase 2 (Website Studio, Migration) |
+| Nächster Schritt | Review; Zugänge des Aarbergerhus (D8) für Feinschliff und Abnahme; Hosting-Entscheid (D4) für Staging |
 
-## Umgesetzt in Phase 1
+## Phase 2 – umgesetzt
 
 | Backlog | Inhalt | Stand |
 |---|---|---|
-| F-1 | Monorepo, CI (Lint, Typen, Tests, Build, E2E, audit, gitleaks, Docker), Dockerfile, docker compose | ✔ |
-| F-2 | Datenbank mit Organisation, Mitgliedschaft, kombinierbaren Rollen; RLS auf allen Tabellen; RLS-Tests | ✔ |
-| F-3 | `execute()` mit Rechtematrix und unveränderbarem Audit Log | ✔ |
-| F-4 | Anmeldung (Entra ID konfigurierbar, Entwicklungsanmeldung lokal) | ✔ (E-Mail-Link offen, D3) |
-| F-5 | Studio-Layout, gruppierte Navigation, nicht verfügbare Module markiert | ✔ |
-| F-6 | Einstellungen: Organisation/Kontakt, Brand Profile, Benutzer einladen, Rollen, Deaktivieren | ✔ |
-| F-7 | Speicher-Abstraktion (Dateisystem), Upload-Prüfung | ✔ (S3 offen, D4) |
-| F-8 | Job-Queue/Worker | offen – erst mit Publikationen (Phase 2) |
-| F-9 | Health Check | ✔ (strukturiertes Logging/Error Tracking mit Hosting-Entscheid) |
-| F-10 | Datenexport JSON | ✔ |
-| C-1…C-4 | Content Studio: Typen, Liste, Editor mit Autosave, Versionen, Vergleich, Wiederherstellen, Einreichen, Freigeben/Zurückweisen, Vier-Augen, Duplizieren, Archivieren | ✔ |
-| A-1…A-5 | KI: Provider (Claude, Mock), Prompts, Schemas, Kosten, Budget, Brand Profile, Wissensbasis mit Volltextsuche, Platzhalterpflicht, Faktenwarnungen | ✔ (Eval mit echtem Modell offen) |
-| M-1, M-3 | Media Studio: Upload (Drag-and-drop), Suche, Filter, Alt-Text, Rechte, Ablaufdatum | ✔ (M-2 Zuschnitte offen) |
-| EV-1, EV-2 | Event Studio (vorgezogen aus Phase 2): Erfassen, Lifecycle, Agenda/Rückblicke, KI-Kommunikationspaket, WhatsApp-Teilen (Stufe 1) | ✔ |
+| W-1 | Design Registry Aarbergerhus (Farben, Schriften lokal, Kopfzeile mit Dropdown- und Mobile-Menü, Kopfband, Footer, Splash) | ✔ (Logo als Schriftzug, V1) |
+| W-2 | Blockbibliothek: 17 Blocktypen mit Schemas (Design Lock) | ✔ |
+| W-3 | `apps/website`: Rendering aus Snapshots ohne Studio/DB, Weiterleitungen, sitemap.xml, robots.txt, Canonical, Open Graph | ✔ (JSON-LD Event offen) |
+| W-4 | Website Studio: Seitenliste, Block-Editor, Vorschau im Design, Hinzufügen/Sortieren/Entfernen | ✔ (Drag-and-drop: Pfeile statt Ziehen) |
+| W-5 | Veröffentlichen sofort/geplant über Outbox und Worker, Stände, Rollback, Sichtbarkeit | ✔ |
+| W-6 | Weiterleitungen (Admin) | ✔ (Menü bearbeiten offen) |
+| W-7 | Formulare mit Spam-Schutz, Versand per E-Mail nach Konfiguration | ✔ (Empfänger offen, D8) |
+| W-8 | Newsletter-Anmeldung | Platzhalter bis Phase 4 |
+| W-9 | KI-Änderungsaufträge für die Website | offen |
+| W-10 | SEO-Felder je Seite | ✔ (KI-Vorschlag dafür offen) |
+| EV-3 | Agenda/Rückblicke automatisch nach Datum | ✔ |
+| MG-2, MG-3 | Migration: 60 Seiten, 48 Veranstaltungen, 127 Medien, 40 Weiterleitungen, Bericht | ✔ |
+| MG-4 | Visueller Vergleich | Screenshots ✔, Abweichungen V1–V7 offen |
+| MG-1, MG-5, MG-6 | Technische Analyse mit WordPress-Zugang, Staging, Abnahme, Go-live | blockiert (D4, D8) |
 
-**Tests:** 39 Vitest (davon RLS- und Workflow-Integrationstests gegen PostgreSQL), 9 Playwright-E2E.
+**Tests:** 54 Vitest (inkl. RLS auf allen Tabellen, Website-Workflow, Snapshot, Rollback, Divi-Konverter, Rich Text), 11 Playwright-E2E.
 
-## Blockiert / offen
-- Zugänge und Angaben des Aarbergerhus (D8) für die Migration
-- Entscheide D1–D17 (insbesondere Hosting D4, KI-Zugang D5, Anmeldung D3)
+## Phase 1 – umgesetzt
+Fundament, Content Studio, Event Studio, Media Studio, KI, Einstellungen (siehe CHANGELOG).

@@ -29,15 +29,18 @@ function inline(text: string): string {
 }
 
 export function renderRichText(source: string): string {
-  const blocks = source.replace(/\r\n?/g, "\n").trim().split(/\n{2,}/);
+  // Zwischentitel stehen immer auf eigener Zeile – auch ohne Leerzeile davor/danach.
+  const normalized = source.replace(/\r\n?/g, "\n").replace(/^(#{3,4}\s+.+)$/gm, "\n$1\n");
+  const blocks = normalized.trim().split(/\n{2,}/);
   return blocks
     .filter((b) => b.trim())
-    .map((b) => {
-      const lines = b.split("\n");
-      if (lines.every((l) => /^\s*[-•]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-•]\s+/, ""))}</li>`).join("")}</ul>`;
+    .map((raw) => {
+      const b = raw.trim();
+      const lines = b.split("\n").map((l) => l.trim());
+      if (lines.every((l) => /^[-•]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`).join("")}</ul>`;
       if (lines.length === 1 && /^###\s+/.test(lines[0]!)) return `<h3>${inline(lines[0]!.replace(/^###\s+/, ""))}</h3>`;
       if (lines.length === 1 && /^####\s+/.test(lines[0]!)) return `<h4>${inline(lines[0]!.replace(/^####\s+/, ""))}</h4>`;
-      return `<p>${inline(b)}</p>`;
+      return `<p>${inline(lines.join("\n"))}</p>`;
     })
     .join("");
 }

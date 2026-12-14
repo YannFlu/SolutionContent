@@ -54,7 +54,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm --filter @solutioncontent/studio build
+      - run: pnpm --filter @solutioncontent/studio build && pnpm --filter @solutioncontent/website build
       - name: Beispieldaten für E2E neu laden
         run: pnpm db:seed
         env:

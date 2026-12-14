@@ -6,7 +6,7 @@ SolutionContent ist ein **eigenständiges Produkt** nach dem Muster von Solution
 
 ## Aktueller Stand
 
-**Phase 1 umgesetzt** (Fundament, Content Studio, Event Studio, Media Studio, KI, Einstellungen). Der Auftraggeber hat den Start ohne die Angaben des Aarbergerhus freigegeben (DECISIONS A9). Nächste Phase: Website Studio und Migration – erst mit WordPress-Zugang und Entscheiden D1–D8. Stand: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+**Phase 1 und 2 umgesetzt** (Fundament, Content/Event/Media Studio, KI, Website Studio, öffentliche Website, Worker, Migration). Der Auftraggeber hat den Start ohne die Angaben des Aarbergerhus freigegeben (DECISIONS A9). Offen: Feinschliff und Abnahme der Website mit WordPress-Zugang (D8), Hosting (D4), danach Phase 3. Stand: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 ## Leitplanken
 
@@ -56,6 +56,8 @@ DATABASE_URL_ADMIN=postgres://solutioncontent:solutioncontent-lokal@localhost:54
 DATABASE_URL_ADMIN=postgres://solutioncontent:solutioncontent-lokal@localhost:5432/solutioncontent pnpm db:seed
 cp .env.example apps/studio/.env.local       # Werte für lokal setzen (AUTH_SECRET, DATABASE_URL, AUTH_DEV_LOGIN=true)
 pnpm dev:studio                              # http://localhost:3000
+pnpm --filter @solutioncontent/website dev   # öffentliche Website, http://localhost:3001 (SC_ORGANIZATION_ID, SC_STORAGE_PATH)
+pnpm --filter @solutioncontent/worker start  # Publikationsaufträge (oder SC_WORKER_IN_STUDIO=true)
 pnpm lint && pnpm typecheck && pnpm test     # Tests setzen die Datenbank solutioncontent_test zurück
 pnpm --filter @solutioncontent/studio build && pnpm test:e2e
 docker compose up --build                    # alles lokal

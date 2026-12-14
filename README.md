@@ -9,8 +9,8 @@ KI-gestützte Content- und Kommunikationsplattform: **Create once – publish ev
 | Phase | Inhalt | Stand |
 |---|---|---|
 | 0 | Discovery & Architecture | abgeschlossen |
-| 1 | Foundation & MVP (Content-, Event-, Media Studio, KI, Einstellungen) | **umgesetzt – wartet auf Review** |
-| 2 | Website Studio, Event Studio, Migration | offen |
+| 1 | Foundation & MVP (Content-, Event-, Media Studio, KI, Einstellungen) | umgesetzt |
+| 2 | Website Studio, öffentliche Website, Migration | **umgesetzt – Feinschliff/Abnahme mit WordPress-Zugang offen** |
 | 3 | Social Media | offen |
 | 4 | Newsletter, Kampagnen, Redaktionskalender | offen |
 | 5 | Erweiterungen | offen |
@@ -21,7 +21,7 @@ KI-gestützte Content- und Kommunikationsplattform: **Create once – publish ev
 docker compose up --build
 ```
 
-Studio: <http://localhost:3000>, Anmeldung mit einer Beispielperson (siehe [Demo Phase 1](docs/demo/phase-1.md)). Ohne KI-Schlüssel antwortet eine Test-KI (Mock); mit `SC_AI_PROVIDER=anthropic` und `ANTHROPIC_API_KEY` arbeitet Claude.
+Studio: <http://localhost:3000>, öffentliche Website: <http://localhost:3001>. Anmeldung mit einer Beispielperson (siehe [Demo Phase 1](docs/demo/phase-1.md) und [Demo Phase 2](docs/demo/phase-2.md) inkl. Migration der Aarbergerhus-Website). Ohne KI-Schlüssel antwortet eine Test-KI (Mock); mit `SC_AI_PROVIDER=anthropic` und `ANTHROPIC_API_KEY` arbeitet Claude.
 
 Entwicklung ohne Docker: siehe [CLAUDE.md](CLAUDE.md) → Befehle.
 

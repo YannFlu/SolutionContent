@@ -6,6 +6,8 @@ const config: NextConfig = {
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   transpilePackages: ["@solutioncontent/design"],
   poweredByHeader: false,
+  // Adressen wie bei WordPress mit abschliessendem «/» (bestehende URLs bleiben gleich).
+  trailingSlash: true,
   async headers() {
     return [
       {

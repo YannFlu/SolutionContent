@@ -33,3 +33,9 @@ describe("Agenda", () => {
     expect(selectEvents(events, "past", 10, now).map((e) => e.slug)).toEqual(["c", "b"]);
   });
 });
+
+describe("Rich Text – Zwischentitel ohne Leerzeile", () => {
+  it("erkennt ### auch mitten im Text", () => {
+    expect(renderRichText("Einleitung\n### Infrastruktur\nText")).toBe("<p>Einleitung</p><h3>Infrastruktur</h3><p>Text</p>");
+  });
+});

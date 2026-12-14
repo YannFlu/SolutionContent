@@ -38,7 +38,7 @@ export const BLOCKS = {
   splash: { label: "Startbild mit Claim", schema: z.object({ ...common, claim: text(200) }) },
   "hero-image": { label: "Headerbild", schema: z.object({ ...common, image: imageRef }) },
   "hero-slider": { label: "Bildband (Slider)", schema: z.object({ ...common, images: z.array(imageRef).max(20).default([]), caption: text(300) }) },
-  text: { label: "Text", schema: z.object({ ...common, title: text(200), body: text(20_000) }) },
+  text: { label: "Text", schema: z.object({ ...common, title: text(200), body: text(60_000) }) },
   "image-text": {
     label: "Bild und Text",
     schema: z.object({ ...common, title: text(200), body: text(20_000), image: imageRef, imagePosition: z.enum(["left", "right"]).default("left") }),

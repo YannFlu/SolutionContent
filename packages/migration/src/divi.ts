@@ -96,7 +96,8 @@ export function htmlToText(el: Node | null | undefined): string {
       return;
     }
     if (/^h[1-6]$/.test(tag)) {
-      out.push(`\n\n### ${childrenText(e).replace(/\n+/g, " ").trim()}\n\n`);
+      const heading = childrenText(e).replace(/\n+/g, " ").trim();
+      if (heading) out.push(`\n\n### ${heading}\n\n`);
       return;
     }
     if (tag === "li") {
@@ -130,7 +131,8 @@ export function htmlToText(el: Node | null | undefined): string {
 /** Löst einen Titel vom Textanfang («### Titel»), falls vorhanden. */
 function splitTitle(md: string): { title: string; body: string } {
   const m = md.match(/^###\s+([^\n]+)\n*([\s\S]*)$/);
-  return m ? { title: m[1]!.replace(/\*\*/g, "").trim(), body: m[2]!.trim() } : { title: "", body: md };
+  // Titel sind reiner Text: Links und Auszeichnungen entfernen.
+  return m ? { title: m[1]!.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*+/g, "").trim(), body: m[2]!.trim() } : { title: "", body: md };
 }
 
 const ORIGINAL = (src: string) => src.replace(/-\d+x\d+(\.\w+)$/, "$1");
@@ -141,7 +143,9 @@ export function parseDiviPage(html: string, css: string, template: string): Pars
   const root = parse(html);
   const colors = sectionColors(css + [...root.querySelectorAll("style")].map((s) => s.text).join("\n"));
   const bgImages = backgroundImages(css + [...root.querySelectorAll("style")].map((s) => s.text).join("\n"));
-  const content = root.querySelector(".et-l--post") ?? root.querySelector(".entry-content");
+  // Bei fehlerhaftem HTML findet der Parser den Inhaltsbereich teils nicht; dann
+  // das ganze Dokument nehmen – Kopf- und Fusszeile sind an «_tb_» erkennbar.
+  const content = [root.querySelector(".et-l--post"), root.querySelector(".entry-content"), root].find((c) => c && c.querySelector(".et_pb_section")) ?? null;
   const h1 = root.querySelector("h1.entry-title")?.text.trim();
   const titleTag = root.querySelector("title")?.text.replace(/\s*\|\s*Aarbergerhus Ligerz.*$/i, "").trim() ?? "";
   const result: ParsedPage = { title: h1 || titleTag, blocks: [], images: [], documents: [], unknownModules: [], skippedBlocks: [], text: "" };
@@ -166,8 +170,8 @@ export function parseDiviPage(html: string, css: string, template: string): Pars
   sections.forEach((section, index) => {
     const num = Number(section.classNames.match(/et_pb_section_(\d+)\b/)?.[1] ?? -1);
     const sec = { anchor: (section.getAttribute("id") ?? "").toLowerCase().replace(/[^a-z0-9-]/g, ""), background: colors.get(num) ?? ("none" as Background), first: true };
-    // Erste Sektion mit Logo = Kopfband; das zeichnet das Layout selbst.
-    if (index === 0 && section.querySelector('img[src*="Logo-Aarbergerhus"]')) return;
+    // Erste Sektion mit Logo = Kopfband (Logo und Seitentitel zeichnet das Layout selbst).
+    const headerBand = index === 0 && Boolean(section.querySelector('img[src*="Logo-Aarbergerhus"]'));
 
     const modules = section.querySelectorAll(".et_pb_module").filter((m) => {
       // nur äussere Module (Toggles/Slides stecken teils in anderen Modulen)
@@ -201,6 +205,7 @@ export function parseDiviPage(html: string, css: string, template: string): Pars
         case "text": {
           const md = htmlToText(m.querySelector(".et_pb_text_inner") ?? m);
           if (!md) break;
+          if (headerBand && md.replace(/[#*\s]+/g, " ").trim().toLowerCase() === result.title.toLowerCase()) break;
           result.text += `${md}\n`;
           const { title, body } = splitTitle(md);
           if (pendingImage) {
@@ -276,6 +281,7 @@ export function parseDiviPage(html: string, css: string, template: string): Pars
           void heading;
           break;
         }
+        case "button_module_wrapper":
         case "button":
         case "promo":
         case "cta": {

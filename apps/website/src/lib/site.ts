@@ -30,11 +30,12 @@ export async function currentSite(): Promise<SiteSnapshot | null> {
   const pointerRaw = await readStorage(snapshotKeys(org()).current);
   if (!pointerRaw) return cache?.snapshot ?? null;
   const pointer = JSON.parse(pointerRaw.toString("utf8")) as CurrentPointer;
-  if (cache?.key === pointer.key) return cache.snapshot;
+  const cacheKey = `${pointer.key}@${pointer.publishedAt}`;
+  if (cache?.key === cacheKey) return cache.snapshot;
   const raw = await readStorage(pointer.key);
   if (!raw) return cache?.snapshot ?? null;
   const snapshot = JSON.parse(raw.toString("utf8")) as SiteSnapshot;
-  cache = { key: pointer.key, snapshot };
+  cache = { key: cacheKey, snapshot };
   return snapshot;
 }
 

@@ -33,6 +33,22 @@ Format nach dem Muster von SolutionForge (`docs/entscheide.md`). Architekturents
 | A19 | Worker | Noch nicht gestartet, weil Phase 1 nichts veröffentlicht. `completePastEvents()` ist vorbereitet und läuft ab Phase 2 täglich im Worker. | Phase 2 |
 | A20 | Vier-Augen-Prinzip | Pro Organisation einschaltbar (`require_four_eyes`), Standard aus. | Briefing §27 |
 
+
+### Phase 2 (Website Studio, öffentliche Website, Migration)
+
+| Nr. | Thema | Annahme | Quelle |
+|---|---|---|---|
+| A21 | Textformat der Website | «Markdown-Light»: Absätze, **fett**, *kursiv*, Links, Listen, Zwischentitel. Der Renderer maskiert jedes HTML; damit ist XSS über Inhalte ausgeschlossen. Ein WYSIWYG-Editor (Tiptap) kann später darauf aufsetzen. | Security vor Komfort |
+| A22 | Blöcke und Design Lock | Blocktypen und Felder sind in `packages/design` als Schemas festgelegt; nicht vorgesehene Felder (Farbe, Schrift, CSS) werden beim Speichern verworfen. Hintergründe nur aus der Palette der Design Registry. | Briefing §12.3 |
+| A23 | Website-Ausgabe | Die öffentliche Website liest bei jedem Aufruf den Zeiger `current.json` und hält den Stand im Speicher; kein ISR/Revalidierungsaufruf nötig. Studio und Datenbank werden nicht gebraucht. | ADR-0003 |
+| A24 | Veröffentlichen | Freigegebene Seiten werden gesammelt mit «Website veröffentlichen» live (sofort oder geplant), als Publikationsauftrag in der Outbox. Der Worker läuft als eigener Prozess; für kleine Installationen und Tests optional im Studio (`SC_WORKER_IN_STUDIO=true`). | Briefing §21, CLAUDE.md |
+| A25 | Agenda | Kommende und vergangene Veranstaltungen werden zur Anzeigezeit bestimmt, nicht beim Veröffentlichen. | Briefing §15.2 |
+| A26 | Formulare | Die Website versendet Formulareingänge per E-Mail, sobald SMTP und Empfänger konfiguriert sind. Ohne Konfiguration nimmt sie keine Daten an und verweist auf die E-Mail-Adresse (keine verlorenen Anfragen). Speicherung in der Datenbank folgt mit Entscheid zu Empfängern/Fristen. | D8 offen |
+| A27 | Newsletter-Anmeldung | Bis zur Mailchimp-Anbindung (Phase 4, D16) nimmt die Website keine Anmeldungen an und verweist auf die E-Mail-Adresse. | Briefing §18.6 |
+| A28 | Migration | Quelle ist die öffentliche Website (nur GET). Seiten werden als **freigegebene** Versionen angelegt und erst mit «Website veröffentlichen» live. Beiträge «Rückblicke» werden Veranstaltungen (Datum aus dem Text, sonst Sitemap-Datum mit Hinweis im Bericht). Archivseiten leiten auf `/veranstaltungen/` bzw. `/blog/` weiter (Vorschlag D9). PDF-Adressen unter `/wp-content/uploads/` leiten auf die neuen Medien weiter. | MIGRATION_STRATEGY |
+| A29 | Logo | Bis die Logo-Datei aus WordPress übernommen ist, zeichnet die Design Registry das Logo als Schriftzug in Cormorant Garamond nach. | offen |
+| A30 | YouTube | Zwei-Klick-Lösung: Die Website zeigt einen Link statt einer Einbettung; Daten gehen erst nach Klick an YouTube. | Datenschutz |
+
 ## 2. Offene Entscheidungen (für den Auftraggeber)
 
 | Nr. | Frage | Optionen | Empfehlung |

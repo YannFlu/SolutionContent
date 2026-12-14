@@ -43,3 +43,11 @@ describe("Divi-Migration", () => {
     expect(htmlToText(parse("<p>a&nbsp;b</p><script>x</script>"))).toBe("a b");
   });
 });
+
+describe("Divi-Migration – Sonderfälle", () => {
+  it("lässt leere Überschriften weg und entfernt Links aus Titeln", () => {
+    const html = `<html><body><div class="et-l et-l--post"><div class="et_pb_section et_pb_section_1"><div class="et_pb_module et_pb_text et_pb_text_0"><div class="et_pb_text_inner"><h2><a href="https://www.aarbergerhus.ch/ueber-uns/">über uns</a></h2><h3><br></h3><p>Text</p></div></div></div></div></body></html>`;
+    const r = parseDiviPage(html, "", "long-page");
+    expect(r.blocks[0]?.content).toMatchObject({ title: "über uns", body: "Text" });
+  });
+});

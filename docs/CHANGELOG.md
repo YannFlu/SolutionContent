@@ -1,5 +1,13 @@
 # Changelog
 
+## [Phase 2] – 2026-12-14
+### Hinzugefügt
+- Datenmodell Website (Seiten, Versionen, Blöcke, Navigation, Weiterleitungen, Stände, Publikationsaufträge) mit RLS und Sperre eingereichter Versionen
+- `packages/design`: Design Registry Aarbergerhus, Block-Schemas (Design Lock), sicherer Rich Text, Snapshot-Format
+- Website Studio im Studio, Vorschau im Website-Design, Veröffentlichen/Planen/Rollback
+- `apps/website` (öffentliche Website aus Snapshots), `apps/worker` (Outbox)
+- `packages/migration`: Übernahme der öffentlichen Aarbergerhus-Website, Migrationsbericht, visueller Vergleich
+
 ## [Phase 1] – 2026-12-14
 ### Hinzugefügt
 - `packages/database`: Schema, Migrationen mit Row Level Security, Seeds (fiktive Personen, öffentliche Aarbergerhus-Fakten)
