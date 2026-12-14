@@ -1,0 +1,6 @@
+# Zeilenenden immer LF – auch beim Auschecken unter Windows.
+# Sonst scheitern Shell-Skripte im Linux-Container («/bin/sh^M: bad interpreter»).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
