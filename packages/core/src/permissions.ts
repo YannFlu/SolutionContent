@@ -23,6 +23,9 @@ export const ACTIONS = [
   "settings.edit",
   "users.manage",
   "audit.read",
+  "website.edit",
+  "website.publish",
+  "website.admin",
 ] as const;
 
 export type Action = (typeof ACTIONS)[number];
@@ -37,14 +40,15 @@ const EDITOR: Action[] = [
   "media.edit",
   "ai.use",
   "knowledge.edit",
+  "website.edit",
 ];
 
 /** Was jede Rolle darf. Was nicht aufgeführt ist, ist verboten. */
 export const PERMISSIONS: Record<RoleKey, readonly Action[]> = {
   viewer: [],
   editor: EDITOR,
-  publisher: ["content.approve", "content.reject", "event.approve", "knowledge.approve", "ai.use"],
-  administrator: [...EDITOR, "content.archive", "settings.edit", "users.manage", "audit.read"],
+  publisher: ["content.approve", "content.reject", "event.approve", "knowledge.approve", "ai.use", "website.publish"],
+  administrator: [...EDITOR, "content.archive", "settings.edit", "users.manage", "audit.read", "website.admin"],
 };
 
 export function can(roles: readonly string[], action: Action): boolean {

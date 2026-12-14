@@ -412,3 +412,192 @@ export type AiExecution = typeof aiExecution.$inferSelect;
 export type AuditLogEntry = typeof auditLog.$inferSelect;
 export type Approval = typeof approval.$inferSelect;
 export type Notification = typeof notification.$inferSelect;
+
+// --- Website (Phase 2) -------------------------------------------------------------------
+
+export const website = pgTable(
+  "website",
+  {
+    id: id(),
+    organizationId: uuid("organization_id").notNull().references(() => organization.id),
+    name: text("name").notNull(),
+    /** Öffentliche Adresse, z. B. https://www.aarbergerhus.ch */
+    baseUrl: text("base_url").notNull(),
+    /** Paket der Design Registry (packages/design), z. B. «aarbergerhus». */
+    designPackage: text("design_package").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [unique("website_id_org_uq").on(t.id, t.organizationId)],
+);
+
+export const pageVisibility = pgEnum("page_visibility", ["visible", "hidden"]);
+export const pageVersionStatus = pgEnum("page_version_status", ["draft", "in_review", "approved", "published", "superseded"]);
+export type PageVersionStatus = (typeof pageVersionStatus.enumValues)[number];
+
+/** Seite mit stabiler Identität und URL. Inhalte stehen in Versionen. */
+export const websitePage = pgTable(
+  "website_page",
+  {
+    id: id(),
+    organizationId: uuid("organization_id").notNull(),
+    websiteId: uuid("website_id").notNull(),
+    path: text("path").notNull(),
+    template: text("template").notNull(),
+    visibility: pageVisibility("visibility").notNull().default("visible"),
+    /** Arbeitsversion (Entwurf) und zuletzt veröffentlichte Version. */
+    draftVersionId: uuid("draft_version_id"),
+    publishedVersionId: uuid("published_version_id"),
+    sort: integer("sort").notNull().default(0),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    unique("website_page_path_uq").on(t.websiteId, t.path),
+    unique("website_page_id_org_uq").on(t.id, t.organizationId),
+    foreignKey({ columns: [t.websiteId, t.organizationId], foreignColumns: [website.id, website.organizationId] }),
+  ],
+);
+
+export interface PageSeo {
+  title?: string;
+  description?: string;
+  ogImageId?: string;
+  noindex?: boolean;
+}
+
+export const pageVersion = pgTable(
+  "page_version",
+  {
+    id: id(),
+    organizationId: uuid("organization_id").notNull(),
+    pageId: uuid("page_id").notNull(),
+    number: integer("number").notNull(),
+    title: text("title").notNull(),
+    seo: jsonb("seo").$type<PageSeo>().notNull().default({}),
+    status: pageVersionStatus("status").notNull().default("draft"),
+    source: contentSource("source").notNull().default("manual"),
+    changeNote: text("change_note"),
+    submittedBy: uuid("submitted_by").references(() => appUser.id),
+    createdBy: uuid("created_by").references(() => appUser.id),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    unique("page_version_number_uq").on(t.pageId, t.number),
+    unique("page_version_id_org_uq").on(t.id, t.organizationId),
+    foreignKey({ columns: [t.pageId, t.organizationId], foreignColumns: [websitePage.id, websitePage.organizationId] }),
+  ],
+);
+
+/** Block einer Seitenversion. `content` ist gegen das Block-Schema der Design Registry validiert. */
+export const pageBlock = pgTable(
+  "page_block",
+  {
+    id: id(),
+    organizationId: uuid("organization_id").notNull(),
+    pageVersionId: uuid("page_version_id").notNull(),
+    sort: integer("sort").notNull(),
+    type: text("type").notNull(),
+    content: jsonb("content").$type<Record<string, unknown>>().notNull(),
+  },
+  (t) => [
+    index("page_block_version_idx").on(t.pageVersionId, t.sort),
+    foreignKey({ columns: [t.pageVersionId, t.organizationId], foreignColumns: [pageVersion.id, pageVersion.organizationId] }).onDelete("cascade"),
+  ],
+);
+
+export const navigationMenu = pgEnum("navigation_menu", ["main", "footer"]);
+
+export const navigationItem = pgTable(
+  "navigation_item",
+  {
+    id: id(),
+    organizationId: uuid("organization_id").notNull(),
+    websiteId: uuid("website_id").notNull(),
+    menu: navigationMenu("menu").notNull().default("main"),
+    parentId: uuid("parent_id"),
+    label: text("label").notNull(),
+    /** Interner Pfad (mit optionaler Sprungmarke) oder externe https-Adresse. */
+    href: text("href").notNull(),
+    sort: integer("sort").notNull().default(0),
+    visible: boolean("visible").notNull().default(true),
+  },
+  (t) => [foreignKey({ columns: [t.websiteId, t.organizationId], foreignColumns: [website.id, website.organizationId] })],
+);
+
+export const redirect = pgTable(
+  "redirect",
+  {
+    id: id(),
+    organizationId: uuid("organization_id").notNull(),
+    websiteId: uuid("website_id").notNull(),
+    fromPath: text("from_path").notNull(),
+    toPath: text("to_path").notNull(),
+    statusCode: integer("status_code").notNull().default(301),
+    source: text("source").notNull().default("manual"),
+  },
+  (t) => [
+    unique("redirect_from_uq").on(t.websiteId, t.fromPath),
+    foreignKey({ columns: [t.websiteId, t.organizationId], foreignColumns: [website.id, website.organizationId] }),
+  ],
+);
+
+/** Veröffentlichter, unveränderlicher Stand der Website (Snapshot im Objektspeicher). */
+export const websiteRelease = pgTable(
+  "website_release",
+  {
+    id: id(),
+    organizationId: uuid("organization_id").notNull(),
+    websiteId: uuid("website_id").notNull(),
+    number: integer("number").notNull(),
+    storagePrefix: text("storage_prefix").notNull(),
+    pageCount: integer("page_count").notNull(),
+    isCurrent: boolean("is_current").notNull().default(false),
+    publishedBy: uuid("published_by").references(() => appUser.id),
+    note: text("note"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    unique("website_release_number_uq").on(t.websiteId, t.number),
+    foreignKey({ columns: [t.websiteId, t.organizationId], foreignColumns: [website.id, website.organizationId] }),
+  ],
+);
+
+// --- Publikationsaufträge (Outbox) ---------------------------------------------------------
+
+export const jobStatus = pgEnum("job_status", ["pending", "running", "done", "failed", "cancelled"]);
+export type JobStatus = (typeof jobStatus.enumValues)[number];
+
+/**
+ * Auftrag an den Worker (Outbox). Entsteht in derselben Transaktion wie die
+ * Freigabe bzw. Planung. Der Worker arbeitet ihn mit FOR UPDATE SKIP LOCKED ab.
+ */
+export const publicationJob = pgTable(
+  "publication_job",
+  {
+    id: id(),
+    organizationId: uuid("organization_id").notNull().references(() => organization.id),
+    kind: text("kind").notNull(),
+    payload: jsonb("payload").$type<Record<string, unknown>>().notNull().default({}),
+    /** Fälligkeit (UTC). Planung in Europe/Zurich wird vor dem Speichern umgerechnet. */
+    runAt: timestamp("run_at", { withTimezone: true }).notNull().defaultNow(),
+    status: jobStatus("status").notNull().default("pending"),
+    attempts: integer("attempts").notNull().default(0),
+    idempotencyKey: text("idempotency_key").notNull().unique(),
+    lastError: text("last_error"),
+    result: jsonb("result"),
+    createdBy: uuid("created_by").notNull().references(() => appUser.id),
+    createdAt: createdAt(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [index("publication_job_due_idx").on(t.status, t.runAt)],
+);
+
+export type Website = typeof website.$inferSelect;
+export type WebsitePage = typeof websitePage.$inferSelect;
+export type PageVersion = typeof pageVersion.$inferSelect;
+export type PageBlockRow = typeof pageBlock.$inferSelect;
+export type NavigationItem = typeof navigationItem.$inferSelect;
+export type Redirect = typeof redirect.$inferSelect;
+export type WebsiteRelease = typeof websiteRelease.$inferSelect;
+export type PublicationJob = typeof publicationJob.$inferSelect;

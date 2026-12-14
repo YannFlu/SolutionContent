@@ -23,6 +23,10 @@ export const SEED = {
     tagung: "0b7e0a1c-0000-4000-8000-000000000202",
     vereinNews: "0b7e0a1c-0000-4000-8000-000000000203",
   },
+  website: {
+    aarbergerhus: "0b7e0a1c-0000-4000-8000-000000000401",
+    musterverein: "0b7e0a1c-0000-4000-8000-000000000402",
+  },
   event: {
     ostwind: "0b7e0a1c-0000-4000-8000-000000000301",
     singwoche: "0b7e0a1c-0000-4000-8000-000000000302",

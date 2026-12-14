@@ -172,6 +172,14 @@ async function seed(db: Database): Promise<void> {
     ])
     .onConflictDoNothing();
 
+  await db
+    .insert(s.website)
+    .values([
+      { id: SEED.website.aarbergerhus, organizationId: O.aarbergerhus, name: "Aarbergerhus Ligerz", baseUrl: "https://www.aarbergerhus.ch", designPackage: "aarbergerhus" },
+      { id: SEED.website.musterverein, organizationId: O.musterverein, name: "Musterverein", baseUrl: "https://www.musterverein.example", designPackage: "starter" },
+    ])
+    .onConflictDoNothing();
+
   const existing = await db.select({ id: s.knowledgeEntry.id }).from(s.knowledgeEntry).limit(1);
   if (existing.length > 0) return;
   await db

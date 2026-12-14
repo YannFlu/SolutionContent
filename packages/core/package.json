@@ -11,6 +11,7 @@
   "dependencies": {
     "@solutioncontent/ai": "workspace:*",
     "@solutioncontent/database": "workspace:*",
+    "@solutioncontent/design": "workspace:*",
     "drizzle-orm": "^0.45.4",
     "zod": "^4.1.12"
   },
