@@ -1,0 +1,990 @@
+{
+ "startseite": {
+  "body": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "h1": null,
+  "h2": null,
+  "h3": null,
+  "p": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "71px",
+   "weight": "300",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "header": null,
+  "menuLink": null,
+  "button": null,
+  "footer": null,
+  "colors": [
+   [
+    "rgb(0, 0, 0)",
+    52
+   ],
+   [
+    "rgb(112, 112, 112)",
+    10
+   ],
+   [
+    "rgb(255, 255, 255)",
+    5
+   ],
+   [
+    "rgb(235, 195, 120)",
+    2
+   ],
+   [
+    "rgb(172, 144, 110)",
+    1
+   ],
+   [
+    "rgba(0, 0, 0, 0.4)",
+    1
+   ]
+  ],
+  "nav": [],
+  "footerLinks": [],
+  "title": "Aarbergerhus Ligerz | Das klingende Haus am Bielersee"
+ },
+ "angebot": {
+  "body": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "h1": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "30px",
+   "weight": "700",
+   "color": "rgb(172, 144, 110)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "30px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "h2": null,
+  "h3": null,
+  "p": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "header": null,
+  "menuLink": null,
+  "button": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "20px",
+   "weight": "500",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(181, 59, 74)",
+   "lh": "34px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "footer": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "colors": [
+   [
+    "rgb(0, 0, 0)",
+    701
+   ],
+   [
+    "rgb(255, 255, 255)",
+    27
+   ],
+   [
+    "rgb(205, 92, 92)",
+    16
+   ],
+   [
+    "rgb(51, 51, 51)",
+    16
+   ],
+   [
+    "rgb(221, 221, 221)",
+    13
+   ],
+   [
+    "rgb(102, 102, 102)",
+    10
+   ],
+   [
+    "rgb(112, 112, 112)",
+    10
+   ],
+   [
+    "rgb(181, 59, 74)",
+    6
+   ],
+   [
+    "rgb(172, 144, 110)",
+    5
+   ],
+   [
+    "rgb(217, 217, 217)",
+    5
+   ],
+   [
+    "rgb(235, 195, 120)",
+    5
+   ],
+   [
+    "rgb(245, 245, 245)",
+    4
+   ],
+   [
+    "rgba(0, 0, 0, 0.03)",
+    3
+   ],
+   [
+    "rgba(255, 255, 255, 0)",
+    1
+   ],
+   [
+    "rgb(119, 133, 53)",
+    1
+   ],
+   [
+    "rgba(0, 0, 0, 0.4)",
+    1
+   ]
+  ],
+  "nav": [],
+  "footerLinks": [
+   {
+    "label": "info@aarbergerhus.ch",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "AGB",
+    "href": "https://www.aarbergerhus.ch/agb/"
+   },
+   {
+    "label": "Datenschutz",
+    "href": "https://www.aarbergerhus.ch/agb#daten"
+   },
+   {
+    "label": "Impressum",
+    "href": "https://www.aarbergerhus.ch/agb#impressum"
+   },
+   {
+    "label": "Kontakt",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "Newsletter",
+    "href": "https://www.aarbergerhus.ch/newsletter#newsletter"
+   },
+   {
+    "label": "",
+    "href": "https://www.facebook.com/profile.php?id=100063981157821"
+   }
+  ],
+  "title": "Angebot | Aarbergerhus Ligerz"
+ },
+ "veranstaltungen": {
+  "body": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "h1": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "30px",
+   "weight": "700",
+   "color": "rgb(181, 59, 74)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "30px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "h2": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "18px",
+   "weight": "700",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "18px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "h3": null,
+  "p": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "header": null,
+  "menuLink": null,
+  "button": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "20px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(235, 195, 120)",
+   "lh": "34px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "footer": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "colors": [
+   [
+    "rgb(0, 0, 0)",
+    1108
+   ],
+   [
+    "rgb(205, 92, 92)",
+    559
+   ],
+   [
+    "rgb(102, 102, 102)",
+    192
+   ],
+   [
+    "rgb(255, 255, 255)",
+    74
+   ],
+   [
+    "rgb(51, 51, 51)",
+    61
+   ],
+   [
+    "rgb(216, 216, 216)",
+    49
+   ],
+   [
+    "rgba(255, 255, 255, 0.9)",
+    40
+   ],
+   [
+    "rgb(229, 229, 229)",
+    40
+   ],
+   [
+    "rgba(0, 0, 0, 0.5)",
+    20
+   ],
+   [
+    "rgb(221, 221, 221)",
+    12
+   ],
+   [
+    "rgb(112, 112, 112)",
+    10
+   ],
+   [
+    "rgb(181, 59, 74)",
+    8
+   ],
+   [
+    "rgb(235, 195, 120)",
+    4
+   ],
+   [
+    "rgba(0, 0, 0, 0.03)",
+    3
+   ],
+   [
+    "rgb(172, 144, 110)",
+    2
+   ],
+   [
+    "rgba(255, 255, 255, 0.7)",
+    2
+   ],
+   [
+    "rgb(68, 68, 68)",
+    2
+   ],
+   [
+    "rgb(136, 136, 136)",
+    2
+   ],
+   [
+    "rgb(119, 133, 53)",
+    1
+   ],
+   [
+    "rgb(66, 66, 66)",
+    1
+   ],
+   [
+    "rgb(130, 192, 22)",
+    1
+   ],
+   [
+    "rgba(0, 0, 0, 0.4)",
+    1
+   ]
+  ],
+  "nav": [],
+  "footerLinks": [
+   {
+    "label": "info@aarbergerhus.ch",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "AGB",
+    "href": "https://www.aarbergerhus.ch/agb/"
+   },
+   {
+    "label": "Datenschutz",
+    "href": "https://www.aarbergerhus.ch/agb#daten"
+   },
+   {
+    "label": "Impressum",
+    "href": "https://www.aarbergerhus.ch/agb#impressum"
+   },
+   {
+    "label": "Kontakt",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "Newsletter",
+    "href": "https://www.aarbergerhus.ch/newsletter#newsletter"
+   },
+   {
+    "label": "",
+    "href": "https://www.facebook.com/profile.php?id=100063981157821"
+   }
+  ],
+  "title": "Veranstaltungen | Aarbergerhus Ligerz"
+ },
+ "veranstaltung-detail": {
+  "body": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "h1": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "26px",
+   "weight": "700",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "26px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "h2": null,
+  "h3": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "22px",
+   "weight": "700",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "22px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "p": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "22px",
+   "weight": "500",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "header": null,
+  "menuLink": null,
+  "button": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "20px",
+   "weight": "500",
+   "color": "rgb(205, 92, 92)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "34px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "footer": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "colors": [
+   [
+    "rgb(0, 0, 0)",
+    382
+   ],
+   [
+    "rgb(205, 92, 92)",
+    16
+   ],
+   [
+    "rgb(221, 221, 221)",
+    12
+   ],
+   [
+    "rgb(51, 51, 51)",
+    12
+   ],
+   [
+    "rgb(112, 112, 112)",
+    10
+   ],
+   [
+    "rgb(255, 255, 255)",
+    5
+   ],
+   [
+    "rgb(102, 102, 102)",
+    4
+   ],
+   [
+    "rgba(0, 0, 0, 0.03)",
+    3
+   ],
+   [
+    "rgb(235, 195, 120)",
+    2
+   ],
+   [
+    "rgba(0, 0, 0, 0.4)",
+    1
+   ]
+  ],
+  "nav": [],
+  "footerLinks": [
+   {
+    "label": "info@aarbergerhus.ch",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "AGB",
+    "href": "https://www.aarbergerhus.ch/agb/"
+   },
+   {
+    "label": "Datenschutz",
+    "href": "https://www.aarbergerhus.ch/agb#daten"
+   },
+   {
+    "label": "Impressum",
+    "href": "https://www.aarbergerhus.ch/agb#impressum"
+   },
+   {
+    "label": "Kontakt",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "Newsletter",
+    "href": "https://www.aarbergerhus.ch/newsletter#newsletter"
+   },
+   {
+    "label": "",
+    "href": "https://www.facebook.com/profile.php?id=100063981157821"
+   }
+  ],
+  "title": "Jugend Jazz orchester Tour 2026 | Aarbergerhus Ligerz"
+ },
+ "blog": {
+  "body": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "h1": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "30px",
+   "weight": "700",
+   "color": "rgb(181, 59, 74)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "30px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "h2": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "18px",
+   "weight": "700",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "18px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "h3": null,
+  "p": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "header": null,
+  "menuLink": null,
+  "button": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "20px",
+   "weight": "500",
+   "color": "rgb(205, 92, 92)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "34px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "footer": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "colors": [
+   [
+    "rgb(0, 0, 0)",
+    446
+   ],
+   [
+    "rgb(102, 102, 102)",
+    70
+   ],
+   [
+    "rgb(205, 92, 92)",
+    46
+   ],
+   [
+    "rgb(181, 59, 74)",
+    22
+   ],
+   [
+    "rgb(51, 51, 51)",
+    22
+   ],
+   [
+    "rgb(255, 255, 255)",
+    17
+   ],
+   [
+    "rgb(221, 221, 221)",
+    11
+   ],
+   [
+    "rgb(216, 216, 216)",
+    10
+   ],
+   [
+    "rgb(112, 112, 112)",
+    10
+   ],
+   [
+    "rgba(0, 0, 0, 0.03)",
+    3
+   ],
+   [
+    "rgb(235, 195, 120)",
+    2
+   ],
+   [
+    "rgba(0, 0, 0, 0.4)",
+    1
+   ]
+  ],
+  "nav": [],
+  "footerLinks": [
+   {
+    "label": "info@aarbergerhus.ch",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "AGB",
+    "href": "https://www.aarbergerhus.ch/agb/"
+   },
+   {
+    "label": "Datenschutz",
+    "href": "https://www.aarbergerhus.ch/agb#daten"
+   },
+   {
+    "label": "Impressum",
+    "href": "https://www.aarbergerhus.ch/agb#impressum"
+   },
+   {
+    "label": "Kontakt",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "Newsletter",
+    "href": "https://www.aarbergerhus.ch/newsletter#newsletter"
+   },
+   {
+    "label": "",
+    "href": "https://www.facebook.com/profile.php?id=100063981157821"
+   }
+  ],
+  "title": "Blog | Aarbergerhus Ligerz"
+ },
+ "newsletter": {
+  "body": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "h1": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "50px",
+   "weight": "700",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "50px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "h2": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "26px",
+   "weight": "700",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "26px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "h3": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "22px",
+   "weight": "700",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "22px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "p": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "20px",
+   "weight": "500",
+   "color": "rgb(181, 59, 74)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "header": null,
+  "menuLink": null,
+  "button": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "20px",
+   "weight": "500",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(181, 59, 74)",
+   "lh": "34px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "footer": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "colors": [
+   [
+    "rgb(0, 0, 0)",
+    354
+   ],
+   [
+    "rgb(255, 255, 255)",
+    137
+   ],
+   [
+    "rgb(205, 92, 92)",
+    16
+   ],
+   [
+    "rgb(235, 195, 120)",
+    14
+   ],
+   [
+    "rgb(51, 51, 51)",
+    12
+   ],
+   [
+    "rgb(221, 221, 221)",
+    11
+   ],
+   [
+    "rgb(112, 112, 112)",
+    10
+   ],
+   [
+    "rgb(181, 59, 74)",
+    7
+   ],
+   [
+    "rgba(0, 0, 0, 0.03)",
+    3
+   ],
+   [
+    "rgb(102, 102, 102)",
+    3
+   ],
+   [
+    "rgb(187, 187, 187)",
+    3
+   ],
+   [
+    "rgb(119, 133, 53)",
+    1
+   ],
+   [
+    "rgba(0, 0, 0, 0.4)",
+    1
+   ]
+  ],
+  "nav": [],
+  "footerLinks": [
+   {
+    "label": "info@aarbergerhus.ch",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "AGB",
+    "href": "https://www.aarbergerhus.ch/agb/"
+   },
+   {
+    "label": "Datenschutz",
+    "href": "https://www.aarbergerhus.ch/agb#daten"
+   },
+   {
+    "label": "Impressum",
+    "href": "https://www.aarbergerhus.ch/agb#impressum"
+   },
+   {
+    "label": "Kontakt",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "Newsletter",
+    "href": "https://www.aarbergerhus.ch/newsletter#newsletter"
+   },
+   {
+    "label": "",
+    "href": "https://www.facebook.com/profile.php?id=100063981157821"
+   }
+  ],
+  "title": "Newsletter | Aarbergerhus Ligerz"
+ },
+ "jazz-club-ligerz": {
+  "body": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "h1": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "26px",
+   "weight": "700",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "26px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "h2": null,
+  "h3": {
+   "font": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
+   "size": "22px",
+   "weight": "700",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "22px",
+   "tt": "uppercase",
+   "ls": "normal"
+  },
+  "p": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "22px",
+   "weight": "500",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "header": null,
+  "menuLink": null,
+  "button": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "20px",
+   "weight": "500",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(181, 59, 74)",
+   "lh": "34px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "footer": {
+   "font": "\"Roboto Condensed\", Helvetica, Arial, Lucida, sans-serif",
+   "size": "17px",
+   "weight": "500",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "lh": "28.9px",
+   "tt": "none",
+   "ls": "normal"
+  },
+  "colors": [
+   [
+    "rgb(0, 0, 0)",
+    372
+   ],
+   [
+    "rgb(205, 92, 92)",
+    16
+   ],
+   [
+    "rgb(221, 221, 221)",
+    12
+   ],
+   [
+    "rgb(51, 51, 51)",
+    12
+   ],
+   [
+    "rgb(112, 112, 112)",
+    10
+   ],
+   [
+    "rgb(255, 255, 255)",
+    6
+   ],
+   [
+    "rgb(102, 102, 102)",
+    4
+   ],
+   [
+    "rgba(0, 0, 0, 0.03)",
+    3
+   ],
+   [
+    "rgb(181, 59, 74)",
+    2
+   ],
+   [
+    "rgb(235, 195, 120)",
+    2
+   ],
+   [
+    "rgba(0, 0, 0, 0.4)",
+    1
+   ]
+  ],
+  "nav": [],
+  "footerLinks": [
+   {
+    "label": "info@aarbergerhus.ch",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "AGB",
+    "href": "https://www.aarbergerhus.ch/agb/"
+   },
+   {
+    "label": "Datenschutz",
+    "href": "https://www.aarbergerhus.ch/agb#daten"
+   },
+   {
+    "label": "Impressum",
+    "href": "https://www.aarbergerhus.ch/agb#impressum"
+   },
+   {
+    "label": "Kontakt",
+    "href": "mailto:info@aarbergerhus.ch"
+   },
+   {
+    "label": "Newsletter",
+    "href": "https://www.aarbergerhus.ch/newsletter#newsletter"
+   },
+   {
+    "label": "",
+    "href": "https://www.facebook.com/profile.php?id=100063981157821"
+   }
+  ],
+  "title": "Jazz Club Ligerz / Take all Jazz | Aarbergerhus Ligerz"
+ }
+}

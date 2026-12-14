@@ -1,0 +1,118 @@
+/* Aarbergerhus – Design Registry (abgeleitet von www.aarbergerhus.ch, 14.12.2026).
+   Schriften werden selbst ausgeliefert (@fontsource), keine Datenübermittlung an Google. */
+.ah-site {
+  --ah-tan: #ac906e; --ah-olive: #778535; --ah-gold: #ebc378; --ah-bordeaux: #b53b4a; --ah-accent: #cd5c5c;
+  --ah-grey: #dddddd; --ah-light: #f3f3f3; --ah-text: #000; --ah-soft: #333; --ah-muted: #707070;
+  font-family: "Roboto Condensed", "Roboto Condensed Variable", "Arial Narrow", Arial, sans-serif;
+  font-size: 17px; line-height: 1.7; font-weight: 400; color: var(--ah-text); background: #fff;
+}
+.ah-site * { box-sizing: border-box; }
+.ah-site a { color: var(--ah-accent); }
+.ah-inner { width: 80%; max-width: 1080px; margin: 0 auto; }
+.ah-h2, .ah-page-title, .ah-h3 { font-family: "Cormorant Garamond", "Cormorant Garamond Variable", Garamond, Georgia, serif; text-transform: uppercase; letter-spacing: .02em; font-weight: 700; margin: 0 0 .6em; line-height: 1.2; }
+.ah-h2 { font-size: 26px; }
+.ah-h3 { font-size: 19px; }
+.ah-rich p { margin: 0 0 1em; }
+.ah-rich h3 { font-family: "Cormorant Garamond", Georgia, serif; text-transform: uppercase; font-size: 19px; margin: 1em 0 .4em; }
+.ah-rich ul { padding-left: 1.2em; }
+.ah-rich li::marker { color: var(--ah-accent); }
+
+/* Kopfzeile */
+.ah-nav { background: var(--ah-grey); padding: 0 10%; }
+.ah-menu { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; flex-wrap: wrap; }
+.ah-menu > li { position: relative; }
+.ah-menu a { display: block; padding: 24px 0; color: #000; text-decoration: none; text-transform: uppercase; font-size: 14px; font-weight: 500; }
+.ah-menu ul { display: none; position: absolute; top: 100%; left: 0; min-width: 240px; background: #fff; border-top: 3px solid var(--ah-accent); list-style: none; padding: 12px 0; margin: 0; z-index: 20; box-shadow: 0 2px 5px rgba(0,0,0,.1); }
+.ah-menu ul a { padding: 6px 20px; text-transform: none; }
+.ah-menu li:hover > ul, .ah-menu li:focus-within > ul { display: block; }
+.ah-mobile-menu { display: none; }
+.ah-band { background: var(--ah-tan); color: #fff; padding: 16px 0 14px; }
+.ah-logo-link { text-decoration: none; }
+.ah-logo { display: inline-flex; flex-direction: column; font-family: "Cormorant Garamond", Garamond, Georgia, serif; color: #000; line-height: .9; }
+.ah-logo-main { font-size: 34px; font-weight: 500; border-bottom: 1px solid #000; padding-bottom: 2px; }
+.ah-logo-sub { font-size: 22px; align-self: flex-end; font-weight: 500; }
+.ah-logo-large .ah-logo-main { font-size: clamp(48px, 10vw, 150px); border-bottom-width: 2px; }
+.ah-logo-large .ah-logo-sub { font-size: clamp(32px, 6vw, 90px); }
+.ah-page-title { color: #fff; font-size: 20px; margin: 10px 0 0; }
+
+/* Splash */
+.ah-splash { min-height: 100vh; background: var(--ah-tan); display: flex; align-items: center; justify-content: center; text-align: center; }
+.ah-splash-link { text-decoration: none; display: flex; flex-direction: column; align-items: center; }
+.ah-claim { font-weight: 300; text-transform: uppercase; color: #e8ded0; font-size: clamp(24px, 4.5vw, 71px); line-height: 1.1; margin-top: .5em; text-shadow: 0 2px 6px rgba(0,0,0,.25); }
+
+/* Abschnitte */
+.ah-section { padding: 54px 0; }
+.ah-bg-none, .ah-bg-white { background: #fff; }
+.ah-bg-grey { background: var(--ah-grey); }
+.ah-bg-olive { background: var(--ah-olive); color: #fff; }
+.ah-bg-gold { background: var(--ah-gold); }
+.ah-bg-bordeaux { background: var(--ah-bordeaux); color: #fff; }
+.ah-bg-tan { background: var(--ah-tan); color: #fff; }
+.ah-bg-olive .ah-h2, .ah-bg-bordeaux .ah-h2, .ah-bg-tan .ah-h2, .ah-bg-gold .ah-h2 { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.ah-bg-olive a, .ah-bg-bordeaux a, .ah-bg-tan a { color: #fff; }
+.ah-hero { width: 100%; height: clamp(220px, 32vw, 420px); object-fit: cover; display: block; }
+.ah-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.ah-slider img { flex: 0 0 100%; height: clamp(240px, 40vw, 560px); object-fit: cover; scroll-snap-align: start; }
+.ah-imagetext .ah-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: start; }
+.ah-img-right .ah-inner > img { order: 2; }
+.ah-imagetext img { width: 100%; height: auto; display: block; }
+.ah-acc { background: #fff; color: #000; margin: 6px 0; padding: 0 16px; }
+.ah-acc summary { cursor: pointer; padding: 12px 0; font-family: "Cormorant Garamond", Georgia, serif; text-transform: uppercase; font-size: 15px; list-style: none; display: flex; justify-content: space-between; }
+.ah-acc summary::after { content: "⊕"; color: var(--ah-accent); }
+.ah-acc[open] summary::after { content: "⊖"; }
+.ah-quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 30px; }
+.ah-quote { background: var(--ah-light); color: #000; margin: 0; padding: 24px; font-size: 15px; }
+.ah-quote blockquote { margin: 0 0 1em; }
+.ah-quote figcaption span { display: block; font-size: 14px; }
+.ah-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.ah-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.ah-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.ah-tile { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; }
+.ah-tile img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.ah-tile-title { font-family: "Cormorant Garamond", Georgia, serif; text-transform: uppercase; font-size: 19px; font-weight: 700; }
+.ah-button { display: inline-block; border: 2px solid var(--ah-accent); border-radius: 3px; padding: 4px 16px; font-size: 20px; font-weight: 500; color: #fff; background: var(--ah-bordeaux); text-decoration: none; }
+.ah-bg-gold .ah-button, .ah-bg-grey .ah-button { background: var(--ah-bordeaux); }
+.ah-button-outline { background: transparent; color: var(--ah-accent) !important; }
+.ah-downloads { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ah-events { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.ah-event { background: #fff; color: #000; padding: 0 0 16px; box-shadow: 0 2px 18px rgba(0,0,0,.15); }
+.ah-event img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.ah-event > :not(img) { margin-left: 16px; margin-right: 16px; }
+.ah-event .ah-h3 { font-size: 15px; margin-top: 12px; color: var(--ah-accent); }
+.ah-event .ah-h3 a { color: var(--ah-accent); text-decoration: none; }
+.ah-event-meta { font-size: 14px; color: var(--ah-muted); margin: 0 16px 6px; }
+.ah-link { font-size: 14px; color: var(--ah-accent); margin-right: 10px; }
+.ah-empty { font-family: "Cormorant Garamond", Georgia, serif; text-transform: uppercase; font-weight: 700; }
+.ah-video { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 16/9; max-width: 800px; background: #222; color: #fff !important; text-decoration: none; font-size: 22px; }
+.ah-video small { font-size: 13px; opacity: .75; }
+.ah-form { display: grid; gap: 12px; max-width: 640px; }
+.ah-form label { display: grid; gap: 4px; font-size: 15px; }
+.ah-form input, .ah-form textarea, .ah-form select { font: inherit; padding: 8px 10px; border: 1px solid #bbb; background: #fff; color: #000; }
+.ah-form textarea { min-height: 120px; }
+.ah-check { display: flex !important; gap: 8px; align-items: center; }
+.ah-hp { position: absolute; left: -9999px; }
+.ah-divider { border: 0; border-top: 1px solid #000; width: 80%; max-width: 1080px; margin: 30px auto; }
+
+/* Fusszeile */
+.ah-footer { background: var(--ah-grey); padding: 30px 0; font-size: 15px; }
+.ah-footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr; gap: 20px; border-top: 1px solid #000; padding-top: 24px; }
+.ah-footer a { color: var(--ah-soft); text-decoration: none; }
+.ah-footer-buttons { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.ah-copy { font-size: 13px; }
+.ah-preview-banner { background: #fff4d6; color: #000; text-align: center; padding: 6px; font-size: 13px; font-family: Arial, sans-serif; }
+
+@media (max-width: 980px) {
+  .ah-inner { width: 86%; }
+  .ah-imagetext .ah-inner { grid-template-columns: 1fr; }
+  .ah-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  .ah-desktop-menu { display: none; }
+  .ah-mobile-menu { display: block; padding: 14px 0; }
+  .ah-mobile-menu summary { cursor: pointer; text-transform: uppercase; font-size: 14px; }
+  .ah-mobile-menu .ah-menu { flex-direction: column; gap: 0; }
+  .ah-mobile-menu .ah-menu a { padding: 8px 0; }
+  .ah-mobile-menu .ah-menu ul { display: block; position: static; box-shadow: none; border: 0; background: transparent; padding: 0 0 0 16px; }
+  .ah-section { padding: 36px 0; }
+  .ah-footer-grid { grid-template-columns: 1fr; }
+}

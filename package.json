@@ -1,0 +1,24 @@
+{
+  "name": "solutioncontent",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:studio": "pnpm --filter @solutioncontent/studio dev",
+    "build": "pnpm -r build",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "test:e2e": "pnpm --filter @solutioncontent/studio test:e2e",
+    "db:up": "docker compose up -d db",
+    "db:migrate": "pnpm --filter @solutioncontent/database migrate",
+    "db:seed": "pnpm --filter @solutioncontent/database seed",
+    "db:generate": "pnpm --filter @solutioncontent/database generate"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.0.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

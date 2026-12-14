@@ -1,0 +1,76 @@
+# Lokale Umgebung: `docker compose up --build`, danach http://localhost:3000
+# Standardwerte nur für den eigenen Rechner. Im Betrieb kommen alle Werte aus der Umgebung.
+name: solutioncontent
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: solutioncontent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-solutioncontent-lokal}
+      POSTGRES_DB: solutioncontent
+      SC_APP_DB_PASSWORD: ${SC_APP_DB_PASSWORD:-app-lokal}
+    ports:
+      - "${SC_DB_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/postgres-init.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U solutioncontent -d solutioncontent"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migration:
+    build: { context: ., target: migration }
+    environment:
+      DATABASE_URL_ADMIN: postgres://solutioncontent:${POSTGRES_PASSWORD:-solutioncontent-lokal}@db:5432/solutioncontent
+      SC_SEED: ${SC_SEED:-true}
+    depends_on:
+      db: { condition: service_healthy }
+
+  studio:
+    build: { context: ., target: studio }
+    environment:
+      DATABASE_URL: postgres://solutioncontent_app:${SC_APP_DB_PASSWORD:-app-lokal}@db:5432/solutioncontent
+      AUTH_SECRET: ${AUTH_SECRET:-nur-lokal-kein-geheimnis-bitte-im-betrieb-ersetzen}
+      AUTH_URL: ${AUTH_URL:-http://localhost:3000}
+      AUTH_TRUST_HOST: "true"
+      AUTH_DEV_LOGIN: ${AUTH_DEV_LOGIN:-true}
+      SC_ENVIRONMENT: local
+      SC_AI_PROVIDER: ${SC_AI_PROVIDER:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      SC_STORAGE_PATH: /app/ablage
+      SC_WEBSITE_PREVIEW_URL: ${SC_WEBSITE_PREVIEW_URL:-http://localhost:3001}
+    ports:
+      - "${SC_STUDIO_PORT:-3000}:3000"
+    volumes:
+      - media-data:/app/ablage
+    depends_on:
+      migration: { condition: service_completed_successfully }
+
+  worker:
+    build: { context: ., target: worker }
+    environment:
+      DATABASE_URL: postgres://solutioncontent_app:${SC_APP_DB_PASSWORD:-app-lokal}@db:5432/solutioncontent
+      SC_STORAGE_PATH: /app/ablage
+    volumes:
+      - media-data:/app/ablage
+    depends_on:
+      migration: { condition: service_completed_successfully }
+
+  website:
+    build: { context: ., target: website }
+    environment:
+      # Seed-Organisation Aarbergerhus (packages/database/src/seed-ids.ts)
+      SC_ORGANIZATION_ID: ${SC_ORGANIZATION_ID:-0b7e0a1c-0000-4000-8000-000000000001}
+      SC_STORAGE_PATH: /app/ablage
+      SC_ENVIRONMENT: local
+    ports:
+      - "${SC_WEBSITE_PORT:-3001}:3001"
+    volumes:
+      - media-data:/app/ablage:ro
+
+volumes:
+  db-data:
+  media-data:

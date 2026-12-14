@@ -1,0 +1,23 @@
+{
+  "name": "@solutioncontent/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@solutioncontent/ai": "workspace:*",
+    "@solutioncontent/database": "workspace:*",
+    "@solutioncontent/design": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
